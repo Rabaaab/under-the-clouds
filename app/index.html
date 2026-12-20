@@ -334,6 +334,7 @@
   .bmseg button, .sseg button { padding: 5px 9px; border-radius: 999px; color: var(--muted); white-space: nowrap; }
   .bmseg button[aria-checked=true], .sseg button[aria-checked=true] { background: var(--blue); color: var(--text); }
   .sidescene { right: 44px; top: 104px; width: 270px; border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .sidescene:has(#ssNbr:not([hidden])) { width: 316px; }   /* wildfire mode has a fifth layer button (NBR) */
   .leg2 { display: flex; flex-direction: column; gap: 6px; font: 500 13px var(--sans); color: #E3EBF5; }
   .leg2 span { display: flex; align-items: center; gap: 10px; } .leg2 i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
   .sq2 { background: var(--aurora); } .sq3 { background: #7FD1FF; }
@@ -411,8 +412,8 @@
 <div class="ui hero earthui">
   <div class="eyeb">NASA Space Apps 2026 &middot; Dancing with the SARs</div>
   <h1>Radar sees what clouds hide.</h1>
-  <p>A global flood mapper for satellite radar. A neural network finds flooded land through cloud, checked on 11 floods in 11 countries, with a live case in Morocco.</p>
-  <div class="cta"><button class="pri" id="ctaExplore">Explore Morocco 2026</button><button class="sec" id="ctaTour">60-second tour</button><button class="sec" data-open="how">How it works</button></div>
+  <p>A global flood mapper for satellite radar. A neural network finds flooded land through cloud, checked on 11 floods in 11 countries, with a live case in Morocco. A second model maps wildfire burn scars.</p>
+  <div class="cta"><button class="pri" id="ctaExplore">Explore Morocco 2026</button><button class="sec" id="ctaTour">60-second tour</button><button class="sec" id="ctaFire">Wildfire model</button><button class="sec" data-open="how">How it works</button></div>
 </div>
 <div class="ui efoot earthui">
   <div class="efigs"><div class="chip gl"><span class="v out" id="eArea">&ndash;</span><span class="l">floods in 11 countries, checked</span></div><div class="chip gl"><span class="v out" id="eRoad">&ndash;</span><span class="l">on 90 held-out scenes</span></div><div class="chip gl"><span class="v out" id="ePlaces">&ndash;</span><span class="l">live case, Morocco 2026</span></div></div>
@@ -447,7 +448,7 @@
 </div>
 
 <div class="ui brand"><svg role="img" aria-label="Under the Clouds, orbit with a small satellite" width="58" height="41" viewBox="-14 -12 160 112"><g fill="#F4F8FF"><circle cx="-7.4" cy="36.4" r="0.7"/><circle cx="-4.1" cy="30.2" r="0.8"/><circle cx="-0.2" cy="24.3" r="0.9"/><circle cx="4.3" cy="18.8" r="1.0"/><circle cx="9.3" cy="13.8" r="1.1"/><circle cx="14.9" cy="9.4" r="1.1"/><circle cx="20.8" cy="5.5" r="1.2"/><circle cx="27.1" cy="2.3" r="1.3"/><circle cx="33.7" cy="-0.3" r="1.4"/><circle cx="40.5" cy="-2.3" r="1.5"/><circle cx="47.5" cy="-3.5" r="1.6"/><circle cx="54.5" cy="-4.0" r="1.7"/><circle cx="61.6" cy="-3.8" r="1.8"/><circle cx="68.6" cy="-2.9" r="1.9"/><circle cx="75.5" cy="-1.2" r="2.0"/><circle cx="82.2" cy="1.1" r="2.0"/><circle cx="88.6" cy="4.1" r="2.1"/><circle cx="94.7" cy="7.7" r="2.2"/><circle cx="100.4" cy="11.9" r="2.3"/><circle cx="105.7" cy="16.7" r="2.4"/><circle cx="110.4" cy="21.9" r="2.5"/><circle cx="114.6" cy="27.7" r="2.6"/></g><g fill="#F4F8FF" transform="translate(126 35) rotate(-28) scale(0.82)"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" rx="1.5"/><rect x="-8.7" y="-0.7" width="4.5" height="1.4"/><rect x="-15.899999999999999" y="-3.8" width="7.2" height="7.6"/><rect x="-24.099999999999998" y="-3.8" width="7.2" height="7.6"/><rect x="4.2" y="-0.7" width="4.5" height="1.4"/><rect x="8.7" y="-3.8" width="7.2" height="7.6"/><rect x="16.9" y="-3.8" width="7.2" height="7.6"/></g><path fill="#F4F8FF" d="M31.8 14.7a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0zM40 14.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM50 14.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM60.4 14.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM73.2 14.7a1.8 1.8 0 1 0 3.7 0a1.8 1.8 0 1 0 -3.7 0zM22.3 24.5a2.7 2.7 0 1 0 5.5 0a2.7 2.7 0 1 0 -5.5 0zM30 24.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM40 24.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM50 24.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM60 24.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM70 24.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM21.3 34.3a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0zM30 34.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM40 34.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM50 34.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM60 34.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM70 34.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM80.2 34.3a4.8 4.8 0 1 0 9.7 0a4.8 4.8 0 1 0 -9.7 0zM92 34.3a3 3 0 1 0 5.9 0a3 3 0 1 0 -5.9 0zM10.1 44.1a4.9 4.9 0 1 0 9.7 0a4.9 4.9 0 1 0 -9.7 0zM20 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM30 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM40 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM50 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM60 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM70 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM80 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM90 44.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM103 44.1a2 2 0 1 0 3.9 0a2 2 0 1 0 -3.9 0zM10 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM20 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM30 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM40 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM50 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM60 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM70 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM80 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM90 53.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM103.2 53.9a1.8 1.8 0 1 0 3.7 0a1.8 1.8 0 1 0 -3.7 0zM10.7 63.7a4.3 4.3 0 1 0 8.5 0a4.3 4.3 0 1 0 -8.5 0zM20 63.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM30 63.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM40 63.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM50 63.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM60 63.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM70 63.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM80 63.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM90.7 63.7a4.3 4.3 0 1 0 8.5 0a4.3 4.3 0 1 0 -8.5 0z"/><g class="twk"><circle cx="-8" cy="4" r="1.3" fill="#F4F8FF" style="animation-delay:0s"/><circle cx="126" cy="2" r="1.1" fill="#F4F8FF" style="animation-delay:0.7s"/><circle cx="140" cy="60" r="1.4" fill="#F4F8FF" style="animation-delay:1.3s"/><circle cx="2" cy="84" r="1.0" fill="#F4F8FF" style="animation-delay:0.4s"/><circle cx="120" cy="86" r="1.2" fill="#F4F8FF" style="animation-delay:1.9s"/><circle cx="86" cy="-6" r="1.0" fill="#F4F8FF" style="animation-delay:1.1s"/><circle cx="-11" cy="60" r="1.1" fill="#F4F8FF" style="animation-delay:2.4s"/><circle cx="64" cy="96" r="0.9" fill="#F4F8FF" style="animation-delay:0.9s"/></g><g class="spark"><g fill="#E5546A" transform="translate(55 89.4)"><rect x="-4.7" y="-4.7" width="9.4" height="9.4"/><rect x="-4.7" y="-4.7" width="9.4" height="9.4" transform="rotate(45)"/></g></g></svg><b>under the clouds</b></div>
-<div class="ui nav" role="navigation" aria-label="Sections"><button id="navEarth">Earth</button><button data-open="how">How it works</button><button data-open="method">Method</button><button data-open="evidence">Evidence</button><button data-open="nisar">NISAR</button><button data-open="beyond">Other disasters</button><button id="navResults">Results</button><button data-open="about">About</button></div>
+<div class="ui nav" role="navigation" aria-label="Sections"><button id="navEarth">Earth</button><button data-open="how">How it works</button><button data-open="method">Method</button><button data-open="evidence">Evidence</button><button data-open="nisar">NISAR</button><button data-open="wildfire">Wildfire</button><button data-open="beyond">Other disasters</button><button id="navResults">Results</button><button data-open="about">About</button></div>
 <button class="ui menubtn gl" data-open="how">Menu</button>
 
 <div class="ui title gl mapui">
@@ -458,6 +459,7 @@
     <button class="wlink liveonly" id="tmBtn" type="button">Time machine<span class="lg">: the flood over time</span> &rarr;</button>
     <button class="wlink liveonly" id="reportBtn" type="button">Situation report<span class="lg"> for responders</span> &darr;</button>
     <button class="wlink liveonly" id="worldBtn" type="button"><span class="lg">Compare with </span>11 floods<span class="lg"> in other countries</span> &rarr;</button>
+    <button class="wlink liveonly" id="fireBtn" type="button" style="color:#F0A36B">Wildfire<span class="lg"> burn scars: our second model</span> &rarr;</button>
   </div>
 </div>
 
@@ -504,16 +506,18 @@
 
 <div class="ui sidescene mapui sceneonly gl" id="sceneLegend">
   <div class="micro">Show</div>
-  <div class="sseg" id="sseg" role="radiogroup" aria-label="Layers"><button type="button" role="radio" aria-checked="true" data-s="compare">Compare</button><button type="button" role="radio" aria-checked="false" data-s="model">Model</button><button type="button" role="radio" aria-checked="false" data-s="truth">Labelled</button><button type="button" role="radio" aria-checked="false" data-s="both">Both</button></div>
-  <div class="leg2"><span><i class="sq2"></i>Model: water</span><span><i class="sq3"></i>Hand-labelled water</span></div>
+  <div class="sseg" id="sseg" role="radiogroup" aria-label="Layers"><button type="button" role="radio" aria-checked="true" data-s="compare">Compare</button><button type="button" role="radio" aria-checked="false" data-s="model">Model</button><button type="button" role="radio" aria-checked="false" data-s="truth">Labelled</button><button type="button" role="radio" aria-checked="false" data-s="both">Both</button><button type="button" role="radio" aria-checked="false" data-s="nbr" id="ssNbr" hidden title="The NBR fire index with its cut-off fitted on the training scenes">NBR</button></div>
+  <div class="leg2"><span><i class="sq2"></i><span id="lgModel">Model: water</span></span><span><i class="sq3"></i><span id="lgTruth">Hand-labelled water</span></span></div>
 </div>
 <div class="ui schips mapui sceneonly">
-  <div class="chip gl"><span class="v out"><span id="sIou">&ndash;</span></span><span class="l">model IoU</span></div>
-  <div class="chip gl"><span class="v out"><span id="sBase">&ndash;</span></span><span class="l">simple threshold IoU</span></div>
-  <div class="chip gl"><span class="v out"><span id="sN">&ndash;</span></span><span class="l">labelled scenes scored</span></div>
+  <div class="chip gl"><span class="v out"><span id="sIou">&ndash;</span></span><span class="l" id="sIouL">model IoU</span></div>
+  <div class="chip gl"><span class="v out"><span id="sBase">&ndash;</span></span><span class="l" id="sBaseL">simple threshold IoU</span></div>
+  <div class="chip gl"><span class="v out"><span id="sN">&ndash;</span></span><span class="l" id="sNL">labelled scenes scored</span></div>
+</div>
+<div class="ui mapui sceneonly gl" id="fireWarn" hidden style="left:50%;transform:translateX(-50%);top:150px;padding:6px 12px;border-radius:12px;max-width:340px;font:500 12px var(--sans);color:#FFD9A8;border:1px solid rgba(240,163,107,.6)">
 </div>
 <div class="ui rank gl mapui sceneonly" id="rank">
-  <div class="row"><span class="micro" style="color:#C9D6E6">Model accuracy by flood &middot; IoU, higher is better</span><span class="micro" id="rankNote" style="color:var(--gold)"></span></div>
+  <div class="row"><span class="micro" style="color:#C9D6E6" id="rankTitle">Model accuracy by flood &middot; IoU, higher is better</span><span class="micro" id="rankNote" style="color:var(--gold)"></span></div>
   <div class="cols" id="rankCols"></div>
   <div class="rnote" id="rankNote2">Bars: our model. White tick: best simple threshold. Scores are over all labelled scenes of each flood. Select a flood to see a typical scene.</div>
 </div>
@@ -521,7 +525,7 @@
 <div class="sheetwrap" id="sheetwrap" role="dialog" aria-modal="true" aria-label="About this map">
   <canvas class="starfield" id="stars1" aria-hidden="true"></canvas><canvas class="starfield tw" id="stars2" aria-hidden="true"></canvas>
   <div class="sheet">
-    <div class="top"><div class="tabs" role="tablist"><button role="tab" data-tab="how">How it works</button><button role="tab" data-tab="method">Method</button><button role="tab" data-tab="evidence">Evidence</button><button role="tab" data-tab="nisar">NISAR</button><button role="tab" data-tab="beyond">Other disasters</button><button role="tab" data-tab="about">About</button></div><button class="x" id="closeSheet" aria-label="Close">&times;</button></div>
+    <div class="top"><div class="tabs" role="tablist"><button role="tab" data-tab="how">How it works</button><button role="tab" data-tab="method">Method</button><button role="tab" data-tab="evidence">Evidence</button><button role="tab" data-tab="nisar">NISAR</button><button role="tab" data-tab="wildfire">Wildfire</button><button role="tab" data-tab="beyond">Other disasters</button><button role="tab" data-tab="about">About</button></div><button class="x" id="closeSheet" aria-label="Close">&times;</button></div>
     <div id="sheetBody"></div>
   </div>
 </div>
@@ -558,7 +562,7 @@
   const cover = () => { map.invalidateSize(); const vb = L.latLngBounds(viewBounds), z = map.getBoundsZoom(vb, true); map.setMinZoom(Math.max(3, z - 4)); map.setMaxBounds([[vb.getSouth() - 3, vb.getWest() - 4], [vb.getNorth() + 3, vb.getEast() + 4]]); if (!map._covered) { map.setView(vb.getCenter(), z, { animate: false }); map._covered = true; } updateClip(); };
   map.setView(centre, 11);
   ['beforePane', 'afterPane', 'changePane', 'vectorPane'].forEach((n, i) => { map.createPane(n).style.zIndex = 410 + i * 10; });
-  [['sRadar', 412], ['sTruth', 442], ['sModel', 446], ['chgPane', 425], ['nisPane', 426], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
+  [['sRadar', 412], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['chgPane', 425], ['nisPane', 426], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
 
   // ---------- radar colouring: grey radar to a blue, teal and cream ramp (same ramp for both dates) ----------
   const STOPS = [[0, [16, 30, 56]], [0.40, [54, 92, 126]], [0.75, [156, 182, 172]], [1, [240, 236, 216]]];
@@ -810,12 +814,12 @@
   const HAZ = {
     flood: { name: 'Flood', live: true, title: 'Flood: built and tested', status: ['up', 'built and tested'], sees: 'Calm open water is dark in radar, so new flood water stands out against land.', need: 'Done: Sen1Floods11 labels, a U-Net, checks in 11 countries, a Morocco case, a NISAR test.', ex: 'Loukkos River, Morocco, 2026 (this app).' },
     quake: { name: 'Earthquake', title: 'Earthquake damage', status: ['lim', 'roadmap, not built'], sees: 'Collapsed buildings and shifted ground change how radar signal comes back. A drop in how stable the signal is between two dates (coherence), or sudden changes in brightness, point to damaged areas. Interferometry can also measure ground movement.', need: 'Labelled damage maps for training and checking, and radar products that keep the signal phase (HyP3 can order them), not only brightness.', ex: 'A real case a team could test on: Al Haouz, Morocco, 8 September 2023 (magnitude 6.8).' },
-    fire: { name: 'Wildfire', title: 'Wildfire burn scars', status: ['lim', 'roadmap, not built'], sees: 'Radar sees through smoke and cloud. Burned vegetation scatters radar differently from healthy vegetation, especially in L-band, the band NISAR carries.', need: 'Labelled burn-scar maps (for example from optical burned-area products) and before and after radar of fires, then training and a check against an independent map.', ex: 'Any large fire with open burned-area labels.' },
+    fire: { name: 'Wildfire', live: true, title: 'Wildfire burn scars: built and tested (optical)', status: ['up', 'built, benchmark-tested'], seesLabel: 'What it sees', sees: 'Built with optical images, not radar: a second U-Net reads NASA Harmonized Landsat and Sentinel-2 images taken after a fire and marks the burned land. On 264 test scenes it reaches IoU 0.79, against 0.46 for the NBR fire index (see the Wildfire page). Radar would add fires hidden by smoke and cloud, especially in L-band, the band NISAR carries.', needLabel: 'What is done, what is left', need: 'Done: the HLS Burn Scars labels (MTBS fire perimeters), a U-Net, a test on places never seen in training. Still to do: a Moroccan fire with a reference map, and a radar version.', ex: 'United States fires 2018 to 2021 (benchmark). Next: the July 2022 fires near Larache and Ksar El Kebir.' },
     slide: { name: 'Landslide', title: 'Landslides', status: ['lim', 'roadmap, not built'], sees: 'A slope that slides changes the ground surface, which shows as changes in radar brightness and coherence on steep terrain.', need: 'A labelled landslide inventory, a terrain model for slope and shadow (radar shadow on steep ground can look like change), and a check against the inventory.', ex: 'Mountain regions of Morocco after heavy rain.' },
     oil: { name: 'Oil spill', title: 'Oil spills at sea', status: ['lim', 'roadmap, not built'], sees: 'An oil slick calms the sea surface, so it looks dark in radar, like a patch of flat water.', need: 'Labelled slicks and a way to tell slicks from look-alikes such as calm water and wind shadow. A single radar image can be enough.', ex: 'Any open-ocean spill with labelled images.' },
     forest: { name: 'Deforestation', title: 'Forest loss', status: ['lim', 'roadmap, not built'], sees: 'Cleared forest returns less radar signal than standing forest, and radar works under the cloud that covers tropical forest most of the year.', need: 'Labelled forest-loss maps and a time series of radar over the same place.', ex: 'Tropical forest regions with open forest-loss labels.' }
   };
-  const hazHtml = (k) => { const h = HAZ[k]; return '<h3>' + h.title + ' ' + eT(h.status[0], h.status[1]) + '</h3><p><b>What radar sees:</b> ' + h.sees + '</p><p><b>What we would need to add it:</b> ' + h.need + '</p><p><b>Example:</b> ' + h.ex + '</p>'; };
+  const hazHtml = (k) => { const h = HAZ[k]; return '<h3>' + h.title + ' ' + eT(h.status[0], h.status[1]) + '</h3><p><b>' + (h.seesLabel || 'What radar sees') + ':</b> ' + h.sees + '</p><p><b>' + (h.needLabel || 'What we would need to add it') + ':</b> ' + h.need + '</p><p><b>Example:</b> ' + h.ex + '</p>'; };
   sheetWrap.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-haz]'); if (!b) return; sheetWrap.querySelectorAll('[data-haz]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const d = $('hazDetail'); if (d) d.innerHTML = hazHtml(b.dataset.haz); });
   const TABS = {
     how: async () => {
@@ -862,11 +866,30 @@
       '<div class="callout2">A validated workaround, not a finished NISAR flood product. The NISAR products used are early, not fully calibrated. The next step is training on L-band labels.</div>' +
       '<p class="figcap" style="font-size:12px;color:var(--muted)">Data: NISAR (NASA-ISRO) via ASF DAAC; Copernicus Emergency Management Service (\u00a9 2026 European Union), EMSR857; OpenStreetMap contributors. Experiments by Ikram.</p></div>',
 
+    wildfire: () => {
+      if (!fire) return '<div class="pg"><header class="pg-hero solo"><div><div class="eyeb">Wildfire</div><h1>Wildfire burn scars</h1><p>The wildfire data could not be loaded.</p></div></header></div>';
+      const S = fire.summary || {}, t = S.test, n = S.test_new_tiles, f2 = (v) => v.toFixed(2), pc = (v) => Math.round(v * 100) + '%';
+      const sc = Object.entries(fire.scenes).sort((a, b) => b[1].model.iou - a[1].model.iou), first = sc[0];
+      const fd = first ? 'data/fire/' + first[0] + '/' : null;
+      const fcmp = fd ? cmp('tall', im(fd + 'image.jpg') + im(fd + 'model.png'), im(fd + 'image.jpg') + im(fd + 'truth.png'), 'U-Net', 'Real burn', 'Fire near ' + fireWhere(first[1]) + ', U-Net on the left, real burn on the right') : '';
+      const res = t ? bars([{ label: 'U-Net, all 264 test scenes', v: t['unet_0.5'].iou, color: '#F0A36B' }, { label: 'NBR fire index, same scenes', v: t.baseline_nbr.iou, color: '#9CA3AF' }, { label: 'U-Net, 70 scenes from new places', v: n['unet_0.5'].iou, color: '#F0A36B' }, { label: 'NBR fire index, new places', v: n.baseline_nbr.iou, color: '#9CA3AF' }]) : '';
+      return '<div class="pg"><header class="pg-hero"><div><div class="eyeb">Wildfire &middot; second model &middot; Aya Driouche</div><h1>Where did it burn?</h1><p>After a fire, responders need to know how much land burned and where. Burned slopes also flood: the first heavy rains after a fire bring floods and mudflows, which ties this model to the flood map. A second U-Net, trained on NASA\u2019s HLS Burn Scars data, maps burned land from one satellite image taken after the fire.</p>' +
+        (t ? kpis([[f2(t['unet_0.5'].iou), 'U-Net IoU on 264 test scenes', '#F0A36B'], [f2(t.baseline_nbr.iou), 'NBR fire index, same scenes'], [f2(n['unet_0.5'].iou), 'U-Net IoU on places never seen in training', '#F0A36B'], [pc(t['unet_0.5'].recall), 'of the burned land found (index: ' + pc(t.baseline_nbr.recall) + ')']]) : '') +
+        '<button type="button" class="pbtn" id="fireMapBtn">Show the fires on the map &rarr;</button></div>' +
+        '<div>' + fcmp + '<div class="figcap" style="font-size:12px;color:var(--muted);margin-top:6px">' + (first ? 'Fire near ' + fireWhere(first[1]) + ', ' + fireDate(first[1].date) + '. False colour (burns look red-brown). Drag: U-Net on the left, the real burn perimeter on the right.' : '') + '</div></div></header>' +
+        '<h2>How it works</h2><div class="pcard wide"><div class="flow"><span class="nd">HLS image, 6 bands</span><span class="ar">\u2192</span><span class="nd">standardise</span><span class="ar">\u2192</span><span class="nd" style="border-color:#F0A36B">U-Net (ResNet-34)</span><span class="ar">\u2192</span><span class="nd">burned or not, 30 m</span><span class="ar">\u2192</span><span class="nd">polygons \u2192 roads and villages</span></div><p>Trained on 459 scenes, with 81 scenes from other places held out to choose the best epoch; the 264 test scenes were scored once, at the end. Bands: blue, green, red, near infrared, two shortwave infrared. Labels: fire perimeters from the US Monitoring Trends in Burn Severity programme.</p></div>' +
+        '<h2>Results</h2><div class="pg-grid"><div class="pcard"><h3>U-Net against the fire index ' + eT('up', 'supports') + '</h3><div style="margin-top:12px">' + res + '</div><p>The NBR index (NIR minus SWIR2, over their sum) is what fire analysts use. Its cut-off (' + (S.nbr_threshold != null ? S.nbr_threshold.toFixed(2) : '\u2013') + ') was fitted on the training scenes to make it as strong as possible. The U-Net still wins on every measure, and keeps its score on new places.</p></div>' +
+        '<div class="pcard"><h3>Training</h3><img src="data/fire/curve.png" alt="IoU per epoch for training and validation" style="width:100%;border-radius:12px;background:#fff;margin-top:12px;display:block"><p>Best epoch 34 of 40, validation IoU 0.80. Google Colab, NVIDIA T4 GPU.</p></div>' +
+        '<div class="pcard wide"><h3>Four test scenes picked at random</h3><img src="data/fire/examples.png" alt="False colour, real burn, NBR index and U-Net for four test scenes" style="width:100%;border-radius:12px;background:#fff;margin-top:12px;display:block"><p>Columns: false colour, the real burn (MTBS), the NBR index, the U-Net, each with its IoU. The index leaves holes and speckle; the U-Net maps whole burn scars. In rows 1 and 3 both also mark a second burn the reference does not label, which counts against them.</p></div></div>' +
+        '<div class="two-col"><div class="pcard"><h3>We can say</h3><p>On United States fires, the U-Net maps burned land far better than the standard fire index (IoU 0.79 against 0.46), including in places it never saw.</p></div><div class="pcard"><h3>We cannot say</h3><p>That it works in Morocco (not tested yet), that it sees through smoke or cloud (it uses optical images), or that one image can always tell a burn from dark soil or shadow.</p></div></div>' +
+        '<a class="pbtn" href="../docs/Aya_Driouche_wildfire_report.pdf" target="_blank" rel="noopener">Read the full report (PDF) &rarr;</a>' +
+        '<p class="figcap" style="font-size:12px;color:var(--muted)">Data: HLS Burn Scars, NASA IMPACT (Phillips et al., 2023, CC BY 4.0), MTBS fire perimeters. Scenes on the map: ' + (fire.picked || '') + '. Model and map layer by Aya Driouche.</p></div>';
+    },
     beyond: async () => {
       if (!chgLayer) { try { chgLayer = await buildChange(); } catch (e) { /* fine */ } }
       const radarChange = chgLayer && chgLayer._url ? '<div class="stack">' + im(urlA, 'style="opacity:.55"') + im(chgLayer._url) + '</div>' : '';
-      return '<div class="pg"><header class="pg-hero"><div><div class="eyeb">Other disasters</div><h1>The engine is general. The classifier is not, yet.</h1><p>Floods are the first hazard we built and checked, because open labelled data exists for them. Most of the pipeline does not care what changed on the ground. Here is what is general, what is not, and what each next disaster would need. Nothing on this page is a result.</p>' +
-        kpis([['1', 'hazard built and tested: floods', '#7FD1AE'], ['0', 'results claimed for other hazards', '#F08A98'], ['3 of 5', 'pipeline steps are not flood-specific']]) + '</div>' +
+      return '<div class="pg"><header class="pg-hero"><div><div class="eyeb">Other disasters</div><h1>The engine is general. The classifier is not, yet.</h1><p>Floods are the first hazard we built and checked, because open labelled data exists for them. Most of the pipeline does not care what changed on the ground. Here is what is general, what is not, and what each next disaster would need. Wildfire is now built too, with optical images (see the Wildfire page); the others are plans, not results.</p>' +
+        kpis([['2', 'hazards built and tested: floods (radar) and wildfire (optical)', '#7FD1AE'], ['0', 'results claimed for the other hazards', '#F08A98'], ['3 of 5', 'pipeline steps are not flood-specific']]) + '</div>' +
         '<div>' + radarChange + '<div class="figcap" style="font-size:12px;color:var(--muted);margin-top:6px">Real output: the change in radar brightness between our two dates over Ksar El Kebir (blue darker, gold brighter). The same step would run on any disaster. What it cannot say is what caused the change.</div></div></header>' +
         '<h2>What is general, and what is not</h2><div class="pipe">' +
         '<div class="pn"><b>Radar before and after</b>Any place, any date Sentinel-1 covers.<span class="tg any">any disaster</span></div>' +
@@ -874,15 +897,15 @@
         '<div class="pn"><b>Change detection</b>What is new in the second image.<span class="tg any">any disaster</span></div>' +
         '<div class="pn"><b>Clean-up</b>Sea mask and thin shapes are tuned for water.<span class="tg fl">flood only</span></div>' +
         '<div class="pn"><b>Impact</b>Roads and places from OpenStreetMap that touch the change.<span class="tg any">any disaster</span></div></div>' +
-        '<h2>Which disaster next?</h2><p class="lead">Pick one. These are plans, not results.</p><div class="hazrow" id="hazRow">' +
+        '<h2>Which disaster next?</h2><p class="lead">Pick one. Flood and wildfire are built; the others are plans, not results.</p><div class="hazrow" id="hazRow">' +
         Object.entries(HAZ).map(([k, h]) => '<button type="button" class="hazbtn' + (h.live ? ' live' : '') + '" data-haz="' + k + '" aria-pressed="' + (k === 'quake') + '">' + h.name + '</button>').join('') + '</div>' +
         '<div class="pcard wide" id="hazDetail" style="margin-top:14px">' + hazHtml('quake') + '</div>' +
-        '<div class="callout2">Why we show no results here: a model needs labelled examples of each hazard and a check against an independent reference, as we did for floods. We have not done that for these, so we claim nothing. Floods first, because labelled data exists. The pipeline is built to take the others next.</div></div>';
+        '<div class="callout2">Why we show no results for the others: a model needs labelled examples of each hazard and a check against an independent reference, as we did for floods and wildfires. We have not done that for the rest, so we claim nothing for them. The pipeline is built to take them next.</div></div>';
     },
     about: () => '<div class="pg"><header class="pg-hero solo"><div><div class="eyeb">About</div><h1>Built in a weekend, with the limits written down.</h1><p>An independent team project for the NASA Space Apps Challenge 2026 in Mekn\u00e8s, challenge Dancing with the SARs. Not an official NASA product.</p></div></header>' +
-      '<h2>The team</h2><div class="team"><div class="person"><div class="av">R</div><h3>Rabab</h3><p>The model, training and evaluation, the pipeline, the interface, the documentation.</p></div><div class="person"><div class="av">I</div><h3>Ikram</h3><p>Sentinel-1 processing, the Morocco scenes, the coastal clean-up, road and village data, the NISAR experiments.</p></div><div class="person"><div class="av">A</div><h3>Aya</h3><p>The independent Morocco check against the Zenodo masks, and the honest report of what it showed.</p></div></div>' +
-      '<h2>Data and credits</h2><div class="creds"><div class="cr"><b>NASA</b>Sentinel-1 scenes from the ASF DAAC and HyP3 processing. NISAR via ASF DAAC. Earth imagery: Blue Marble, Black Marble, VIIRS and MODIS through NASA GIBS and Visible Earth.</div><div class="cr"><b>Copernicus</b>Contains modified Copernicus Sentinel data (2026). Emergency Management Service EMSR857 for the Mozambique reference.</div><div class="cr"><b>Sen1Floods11</b>Sentinel-1 radar with hand-labelled water from floods in 11 countries (Bonafilia et al., 2020), used to train and test.</div><div class="cr"><b>OpenStreetMap</b>Roads and places, \u00a9 OpenStreetMap contributors.</div><div class="cr"><b>Zenodo</b>SAR Morocco Flood Dataset (CC BY 4.0): semi-automatic water masks used for a first check.</div><div class="cr"><b>Natural Earth</b>Land outline for the coastal mask.</div></div>' +
-      '<h2>Limits and honesty</h2><div class="two-col"><div class="pcard"><h3>Model output, not a flood map</h3><p>Road and place counts show what lies in or near detected water. They do not mean a road is impassable or a village is flooded. Flooded vegetation and very shallow water look grey in radar and can be missed.</p></div><div class="pcard"><h3>Sentinel-1 for Morocco, NISAR as a test</h3><p>No public NISAR data exists for the Morocco dates, so the flood map uses Sentinel-1. Floods only for now: other disasters are the roadmap, not built and not tested.</p></div><div class="pcard wide"><h3>AI use</h3><p>AI tools (Claude) were used for research, code, documentation and design. The team ran the code, trained the model on a GPU, processed the radar scenes and checked the results.</p></div></div></div>'
+      '<h2>The team</h2><div class="team"><div class="person"><div class="av">R</div><h3>Rabab</h3><p>The model, training and evaluation, the pipeline, the interface, the documentation.</p></div><div class="person"><div class="av">I</div><h3>Ikram</h3><p>Sentinel-1 processing, the Morocco scenes, the coastal clean-up, road and village data, the NISAR experiments.</p></div><div class="person"><div class="av">A</div><h3>Aya Driouche</h3><p>The independent Morocco check against the Zenodo masks, and the honest report of what it showed. The second model: wildfire burn scars (data, NBR baseline, training, evaluation, this map layer).</p></div></div>' +
+      '<h2>Data and credits</h2><div class="creds"><div class="cr"><b>NASA</b>Sentinel-1 scenes from the ASF DAAC and HyP3 processing. NISAR via ASF DAAC. Earth imagery: Blue Marble, Black Marble, VIIRS and MODIS through NASA GIBS and Visible Earth.</div><div class="cr"><b>Copernicus</b>Contains modified Copernicus Sentinel data (2026). Emergency Management Service EMSR857 for the Mozambique reference.</div><div class="cr"><b>Sen1Floods11</b>Sentinel-1 radar with hand-labelled water from floods in 11 countries (Bonafilia et al., 2020), used to train and test.</div><div class="cr"><b>OpenStreetMap</b>Roads and places, \u00a9 OpenStreetMap contributors.</div><div class="cr"><b>Zenodo</b>SAR Morocco Flood Dataset (CC BY 4.0): semi-automatic water masks used for a first check.</div><div class="cr"><b>Natural Earth</b>Land outline for the coastal mask.</div><div class="cr"><b>HLS Burn Scars</b>NASA IMPACT (Phillips et al., 2023, CC BY 4.0): Harmonized Landsat and Sentinel-2 scenes with MTBS burn perimeters, used to train and test the wildfire model.</div></div>' +
+      '<h2>Limits and honesty</h2><div class="two-col"><div class="pcard"><h3>Model output, not a flood map</h3><p>Road and place counts show what lies in or near detected water. They do not mean a road is impassable or a village is flooded. Flooded vegetation and very shallow water look grey in radar and can be missed.</p></div><div class="pcard"><h3>Sentinel-1 for Morocco, NISAR as a test</h3><p>No public NISAR data exists for the Morocco dates, so the flood map uses Sentinel-1. Floods and wildfires are built; the wildfire model is tested on United States fires only. Other disasters are the roadmap, not built and not tested.</p></div><div class="pcard wide"><h3>AI use</h3><p>AI tools (Claude) were used for research, code, documentation and design. The team ran the code, trained the model on a GPU, processed the radar scenes and checked the results.</p></div></div></div>'
   };
   const openSheet = async (tab) => { sheetWrap.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab))); const html = await TABS[tab](); body.innerHTML = html; sheetWrap.classList.add('open'); const sh = sheetWrap.querySelector('.sheet'); if (sh) sh.scrollTop = 0; };
   sheetWrap.addEventListener('input', (e) => { const c = e.target.closest && e.target.closest('.cmp'); if (c && e.target.type === 'range') c.style.setProperty('--x', e.target.value + '%'); });
@@ -891,6 +914,7 @@
   document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.open)));
   sheetWrap.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.tab)));
 
+  body.addEventListener('click', (e) => { if (e.target.closest('#fireMapBtn')) goFire(); });
   body.addEventListener('click', (e) => {
     if (!e.target.closest('#nisMapBtn')) return;
     closeSheet(); if (tmMode) tmExit(true);
@@ -904,6 +928,15 @@
   // ================= World view: benchmark floods in other countries =================
   let world = null;
   try { world = await getJSON('data/world/world.json'); } catch (e) { world = null; }
+  // second model (Aya Driouche): wildfire burn scars from NASA HLS optical images
+  let fire = null;
+  try { fire = await getJSON('data/fire/fire.json'); if (!fire || !fire.scenes || !Object.keys(fire.scenes).length) fire = null; } catch (e) { fire = null; }
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fireDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : (d || ''); };
+  const fireShort = (d) => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : (d || ''); };
+  const fireWhere = (e) => Math.abs(e.centre[0]).toFixed(2) + '\u00b0' + (e.centre[0] >= 0 ? 'N' : 'S') + ', ' + Math.abs(e.centre[1]).toFixed(2) + '\u00b0' + (e.centre[1] >= 0 ? 'E' : 'W');
+  const fireFirst = () => fire ? Object.entries(fire.scenes).sort((a, b) => b[1].model.iou - a[1].model.iou)[0][0] : null;
+  let sceneDs = 'world';
   const dispName = (id) => ({ 'Mekong': 'Mekong Delta', 'Sri-Lanka': 'Sri Lanka' }[id] || id);
   const liveEyebrow = $('eyebrow').textContent, livePlace = $('place').textContent;
   let view = 'live', sceneLayers = [], sceneId = null;
@@ -929,23 +962,51 @@
     const was = cmpMode; cmpMode = mode === 'compare';
     map.getPane('sTruth').style.display = (mode === 'truth' || mode === 'both' || cmpMode) ? '' : 'none';
     map.getPane('sModel').style.display = (mode === 'model' || mode === 'both' || cmpMode) ? '' : 'none';
+    map.getPane('sNbr').style.display = mode === 'nbr' ? '' : 'none';
     if (cmpMode) {
-      bodyEl.dataset.cmp = 'on'; $('tagA').textContent = 'Model'; $('tagB').textContent = 'Hand-labelled'; showLine();
+      bodyEl.dataset.cmp = 'on'; $('tagA').textContent = sceneDs === 'fire' ? 'U-Net' : 'Model'; $('tagB').textContent = sceneDs === 'fire' ? 'Real burn (MTBS)' : 'Hand-labelled'; showLine();
       if (!was) { setRatio(0.04); animateTo(fitRatio); } else updateClip();
     } else { delete bodyEl.dataset.cmp; $('tagA').textContent = 'After'; $('tagB').textContent = 'Before'; updateClip(); }
   }
-  function showScene(id) {
-    const e = world && world[id]; if (!e) return;
+  const sceneDir = (id) => (sceneDs === 'fire' ? 'data/fire/' : 'data/world/') + id + '/';
+  function setSceneText(ds) {
+    const f = ds === 'fire';
+    $('ssNbr').hidden = !f;
+    if (!f && $('ssNbr').getAttribute('aria-checked') === 'true') document.querySelectorAll('#sseg button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.s === 'compare')));
+    $('lgModel').textContent = f ? 'U-Net: burned' : 'Model: water';
+    $('lgTruth').textContent = f ? 'Real burn (MTBS perimeter)' : 'Hand-labelled water';
+    $('sIouL').textContent = f ? 'U-Net IoU, this fire' : 'model IoU';
+    $('sBaseL').textContent = f ? 'NBR fire index IoU, this fire' : 'simple threshold IoU';
+    $('sNL').textContent = f ? 'U-Net IoU, all 264 test scenes' : 'labelled scenes scored';
+    $('rankTitle').textContent = f ? 'Wildfire model \u00b7 IoU per fire, higher is better' : 'Model accuracy by flood \u00b7 IoU, higher is better';
+    $('rankNote2').textContent = f ? 'Bars: U-Net (Aya Driouche). White tick: NBR fire index. ' + (fire && fire.picked ? fire.picked.replace("'test_new_tiles'", 'test places never seen in training') : '') + '. Select a fire to see it.' : 'Bars: our model. White tick: best simple threshold. Scores are over all labelled scenes of each flood. Select a flood to see a typical scene.';
+    const warn = $('fireWarn'); warn.hidden = !(f && fire && fire.model_status !== 'final');
+    warn.textContent = 'Preview: maps from a test model, not the trained one.';
+  }
+  function showScene(id, ds) {
+    ds = ds || (fire && fire.scenes[id] && !(world && world[id]) ? 'fire' : 'world');
+    const e = ds === 'fire' ? (fire && fire.scenes[id]) : (world && world[id]); if (!e) return;
     if (view === 'live') { map._liveCentre = map.getCenter(); }
-    if (tmMode) tmExit(true); setCloud(false); clearLive(); clearScene(); view = 'scene'; sceneId = id; bodyEl.dataset.view = 'scene';
-    const u = 'data/world/' + id + '/';
-    sceneLayers = [L.imageOverlay(u + 'radar.jpg', e.bounds, { pane: 'sRadar' }), L.imageOverlay(u + 'truth.png', e.bounds, { pane: 'sTruth' }), L.imageOverlay(u + 'model.png', e.bounds, { pane: 'sModel' })];
+    if (tmMode) tmExit(true); setCloud(false); clearLive(); clearScene(); view = 'scene'; sceneId = id; sceneDs = ds; bodyEl.dataset.view = 'scene';
+    setSceneText(ds);
+    const u = sceneDir(id);
+    sceneLayers = [L.imageOverlay(u + (ds === 'fire' ? 'image.jpg' : 'radar.jpg'), e.bounds, { pane: 'sRadar' }), L.imageOverlay(u + 'truth.png', e.bounds, { pane: 'sTruth' }), L.imageOverlay(u + 'model.png', e.bounds, { pane: 'sModel' })];
+    if (ds === 'fire') sceneLayers.push(L.imageOverlay(u + 'nbr.png', e.bounds, { pane: 'sNbr' }));
     sceneLayers.forEach((l) => l.addTo(map));
     // soft edges: the radar patch fades into the map instead of ending in a hard rectangle
     const fade = 'linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%)';
     sceneLayers.forEach((l) => { const el = l.getElement(); if (!el) return; el.style.setProperty('-webkit-mask-image', fade); el.style.setProperty('mask-image', fade); el.style.setProperty('-webkit-mask-composite', 'source-in'); el.style.setProperty('mask-composite', 'intersect'); });
     { const re = sceneLayers[0].getElement(); if (re) re.style.setProperty('filter', 'brightness(.78) saturate(.92)'); }   // match the darker look of the live map
     applyScene();
+    if (ds === 'fire') {
+      $('eyebrow').textContent = 'Wildfire burn scar \u00b7 NASA HLS optical \u00b7 United States'; $('place').textContent = 'Fire near ' + fireWhere(e) + ' \u00b7 ' + fireDate(e.date);
+      $('sIou').textContent = e.model.iou.toFixed(2); $('sBase').textContent = e.baseline.iou.toFixed(2);
+      $('sN').textContent = fire.summary && fire.summary.test ? fire.summary.test['unet_0.5'].iou.toFixed(2) : '\u2013';
+      $('rankNote').textContent = 'Burned: ' + e.burned_km2_reference + ' km\u00b2 real, ' + e.burned_km2_model + ' km\u00b2 found by the U-Net';
+      viewBounds = e.bounds; map._covered = false; cover(); renderRank(id);
+      fitRatio = 0.5; fitSplit(id, e);
+      return;
+    }
     $('eyebrow').textContent = 'Benchmark flood \u00b7 Sentinel-1 radar'; $('place').textContent = dispName(id);
     $('sIou').textContent = e.model.iou.toFixed(2); $('sBase').textContent = e.baseline_vh.iou.toFixed(2); $('sN').textContent = String(e.n_scenes);
     $('rankNote').textContent = (e.model.precision > 0.6 && e.model.recall < 0.4) ? 'Hardest flood: finds only ' + Math.round(e.model.recall * 100) + '% of the water, but what it marks is right (' + Math.round(e.model.precision * 100) + '%)' : (e.split === 'bolivia' ? 'Held-out flood: not in training' : 'Same flood, different scenes than training');
@@ -959,7 +1020,7 @@
     map.fitBounds(e.bounds, { animate: false, paddingTopLeft: [narrow ? 8 : 24, narrow ? 170 : 92], paddingBottomRight: [narrow ? 8 : 24, narrow ? 300 : 196] });
     fitRatio = 0.5;
     try {
-      const im = await loadImg('data/world/' + id + '/truth.png'); if (sceneId !== id) return;
+      const im = await loadImg(sceneDir(id) + 'truth.png'); if (sceneId !== id) return;
       const w = 160, h = Math.max(1, Math.round(im.naturalHeight * 160 / im.naturalWidth)), c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data;
       let sx = 0, n = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > 40) { sx += i; n++; }
@@ -969,22 +1030,33 @@
   }
   function renderRank(active) {
     const host = $('rankCols'); if (!host) return; host.textContent = '';
-    const items = world ? Object.entries(world).sort((a, b) => b[1].model.iou - a[1].model.iou) : [];
+    const fireMode = view === 'scene' && sceneDs === 'fire' && fire;
+    const items = fireMode ? Object.entries(fire.scenes).sort((a, b) => b[1].model.iou - a[1].model.iou) : (world ? Object.entries(world).sort((a, b) => b[1].model.iou - a[1].model.iou) : []);
     const mk = (id, name, iou, base, isLive) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'rk' + (isLive ? ' live' : '') + (id === (active || '') ? ' on' : '');
       b.innerHTML = '<span class="rv"></span><span class="bar"><span class="fill"></span><span class="tick"></span></span><span class="rn"></span>';
       b.querySelector('.rv').textContent = isLive ? '\u2013' : iou.toFixed(2); b.querySelector('.rn').textContent = name;
       if (!isLive) { b.querySelector('.fill').style.height = Math.round(iou * 100) + '%'; b.querySelector('.tick').style.bottom = Math.round(base * 100) + '%'; } else { b.querySelector('.fill').remove(); b.querySelector('.tick').remove(); b.title = 'Live case: not independently verified'; }
-      b.onclick = () => { selected = id === 'live' ? 'live' : id; if (id === 'live') showLive(); else showScene(id); };
+      b.onclick = () => { if (fireMode && id !== 'live') { showScene(id, 'fire'); return; } selected = id === 'live' ? 'live' : id; if (id === 'live') showLive(); else showScene(id, 'world'); };
       host.appendChild(b);
     };
     mk('live', 'Morocco 2026', 0, 0, true);
-    items.forEach(([id, e]) => mk(id, dispName(id), e.model.iou, e.baseline_vh.iou, false));
+    if (fireMode) items.forEach(([id, e]) => mk(id, fireShort(e.date), e.model.iou, e.baseline.iou, false));
+    else items.forEach(([id, e]) => mk(id, dispName(id), e.model.iou, e.baseline_vh.iou, false));
   }
   document.querySelectorAll('#sseg button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('#sseg button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); applyScene(); }));
   renderRank(null);
-  $('worldBtn').onclick = () => { selected = 'Bolivia'; showScene('Bolivia'); };
+  $('worldBtn').onclick = () => { selected = 'Bolivia'; showScene('Bolivia', 'world'); };
   if (!world) $('worldBtn').style.display = 'none';
+  // wildfire entry points: from the flood map, from the Earth screen, and from the Wildfire page
+  const goFire = () => {
+    if (!fire) return; closeSheet(); if (tmMode) tmExit(true);
+    const go = () => showScene(fireFirst(), 'fire');
+    if (stage !== 'map') { selected = 'live'; openMap(); setTimeout(go, REDUCE ? 50 : 1500); } else go();
+  };
+  $('fireBtn').onclick = goFire;
+  $('ctaFire').onclick = goFire;
+  if (!fire) { $('fireBtn').style.display = 'none'; $('ctaFire').style.display = 'none'; }
 
   // ---------- NASA GIBS basemap (live imagery from NASA, no key needed) ----------
   const TC_LAYER = 'MODIS_Terra_CorrectedReflectance_TrueColor', TC_DATES = { '2026-02-08': '8 Feb 2026', '2026-02-01': '1 Feb 2026' };
