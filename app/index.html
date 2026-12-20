@@ -213,6 +213,22 @@
   body.touring[data-ts="4"] .tour { left: auto; right: 44px; transform: none; width: 390px; bottom: 196px; }
   body.touring .chips { bottom: 262px; } body.touring .rank { bottom: 262px; } body.touring .schips { bottom: 440px; }
   .sw .ns { width: 14px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #10203A, #9CB6AC); }
+  .sw .qk { width: 12px; height: 12px; border-radius: 3px; background: #FF5A4E; }
+  body:not([data-quake]) #qchips, body:not([data-quake]) #qinfo, body:not([data-quake]) #qtl { display: none !important; }
+  body[data-quake] .ui.chips:not(#qchips), body[data-quake] .title .links, body[data-quake] .ui.timeline, body[data-quake] #seg, body[data-quake] #divider { display: none !important; }
+  .ui.side .legend { max-height: min(58vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+  .qinfo { margin-top: 10px; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.45; color: #C9D6E6; max-width: 330px; }
+  .qinfo summary { cursor: pointer; color: var(--gold); font-weight: 600; list-style: none; }
+  .qinfo summary::-webkit-details-marker { display: none; }
+  .qinfo summary::after { content: ' \2193'; } .qinfo details[open] summary::after { content: ' \2191'; }
+  .qinfo details div { margin-top: 6px; font-size: 12.5px; }
+  body[data-quake] #qchips { bottom: 80px; gap: 8px; }
+  #qchips .chip { padding: 8px 14px; } #qchips .chip .v { font-size: 18px; } #qchips .chip .l { font-size: 11.5px; }
+  .qbar { left: 50%; transform: translateX(-50%); bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 999px; font-size: 13px; color: #C9D6E6; white-space: nowrap; }
+  .qbar .qd { display: flex; align-items: center; gap: 7px; font-weight: 600; color: #F4F8FF; }
+  .qbar .qd i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: block; }
+  .qbar .qd.q i { background: #FF5A4E; box-shadow: 0 0 0 4px rgba(255,90,78,.25); }
+  .qbar .qline { width: 34px; height: 1.5px; background: rgba(255,255,255,.25); }
   .tabs { flex-wrap: wrap; }
   .tm { left: 44px; right: 44px; bottom: 34px; border-radius: 24px; padding: 14px 22px 14px; z-index: 710; background: rgba(14,23,40,.84); }
   .tm[hidden] { display: none; }
@@ -461,6 +477,7 @@
     <button class="wlink liveonly" id="worldBtn" type="button"><span class="lg">Compare with </span>11 floods<span class="lg"> in other countries</span> &rarr;</button>
     <button class="wlink liveonly" id="fireBtn" type="button" style="color:#F0A36B">Wildfire<span class="lg"> burn scars: our second model</span> &rarr;</button>
   </div>
+  <div class="qinfo" id="qinfo"><div>Radar shows where the ground surface changed after the quake. <span style="color:var(--gold)">Likely changed, not confirmed destroyed.</span></div><details><summary>How it was checked</summary><div>Against 1,663 buildings graded by Copernicus EMS: damaged areas are flagged 7.3&times; more often than undamaged ones, and about half of the damaged pixels are found. Agrees with NASA ARIA (ALOS-2) at village level (rank correlation 0.67). Sentinel-1: 30 Aug and 11 Sep 2023 (path 154), 3 and 15 Sep (path 045). A damage proxy after the event, not a prediction.</div></details></div>
 </div>
 
 <div class="ui cloudnote gl mapui liveonly" id="cloudNote" hidden><span id="cloudMsg">NASA's optical image of 8 Feb 2026 is covered by cloud. The radar sees the flood anyway.</span>
@@ -481,6 +498,8 @@
     <div class="chgkey" id="chgKey" hidden><i class="bar"></i><div class="lab"><span>darker</span><span>no change</span><span>brighter</span></div><p>Any change between the two dates, not only water. Not a flood map.</p></div>
     <label class="lay" title="NASA-ISRO NISAR L-band radar, 25 October 2026, eight months after the flood. Open water only."><input type="checkbox" id="tNis"><span class="sw"><i class="ns"></i></span><span class="t">NISAR L-band radar</span><span class="ck"></span></label>
     <div class="chgkey" id="nisKey" hidden><p>NISAR, 25 Oct 2026, eight months after the flood. Open water only. Not the flood, not our trained model.</p></div>
+    <label class="lay" title="Al Haouz earthquake, 8 September 2023. Damage proxy after the quake, not a prediction."><input type="checkbox" id="tQuake"><span class="sw"><i class="qk"></i></span><span class="t">Earthquake damage (Al Haouz 2023)</span><span class="ck"></span></label>
+    <div class="chgkey" id="quakeKey" hidden><p>Red: built-up land that changed after the quake. Likely changed, not confirmed destroyed.</p></div>
     <div class="bm"><span class="micro">Basemap &middot; NASA imagery</span><div class="bmseg" id="bmseg" role="radiogroup" aria-label="Basemap"><button type="button" role="radio" aria-checked="true" data-bm="osm">Dark</button><button type="button" role="radio" aria-checked="false" data-bm="bm">Blue Marble</button><button type="button" role="radio" aria-checked="false" data-bm="tc">True colour</button></div></div>
   </div>
   <div class="placespanel gl" id="placesPanel" role="region" aria-label="Places near the flood">
@@ -495,8 +514,14 @@
   <div class="chip gl"><span class="v out"><span id="nRoad">0</span><small>km</small></span><span class="l">road in flooded areas</span></div>
   <button class="chip gl" id="placesBtn" type="button" aria-expanded="false" aria-controls="placesPanel"><span class="v out"><span id="nPlaces">0</span></span><span class="l" id="lPlaces">places within 500 m &middot; show list</span></button>
 </div>
+<div class="ui chips mapui liveonly" id="qchips">
+  <div class="chip gl"><span class="v out">1,663</span><span class="l">buildings checked (Copernicus EMS)</span></div>
+  <div class="chip gl"><span class="v out">7.3&times;</span><span class="l">damaged flagged more than undamaged</span></div>
+  <div class="chip gl"><span class="v out"><span id="qPlaces">&ndash;</span></span><span class="l">villages with half or more flagged</span></div>
+</div>
 <div class="ui zoom gl mapui"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
 
+<div class="ui gl mapui liveonly qbar" id="qtl"><span class="micro">Sentinel-1</span><span class="qd"><i></i>30 Aug</span><span class="qline"></span><span class="qd q"><i></i>8 Sep &middot; M 6.8</span><span class="qline"></span><span class="qd"><i></i>11 Sep</span><span class="micro" style="color:var(--gold)">after the event</span></div>
 <div class="ui timeline gl mapui liveonly">
   <div class="row"><span class="micro" id="tlTitle" style="color:#C9D6E6">Sentinel-1 passes &middot; one every 6 days</span><span class="micro" id="badge" style="color:var(--gold)">Model estimate &middot; not independently verified</span></div>
   <div class="tlbar" id="tlbar"></div>
@@ -562,7 +587,7 @@
   const cover = () => { map.invalidateSize(); const vb = L.latLngBounds(viewBounds), z = map.getBoundsZoom(vb, true); map.setMinZoom(Math.max(3, z - 4)); map.setMaxBounds([[vb.getSouth() - 3, vb.getWest() - 4], [vb.getNorth() + 3, vb.getEast() + 4]]); if (!map._covered) { map.setView(vb.getCenter(), z, { animate: false }); map._covered = true; } updateClip(); };
   map.setView(centre, 11);
   ['beforePane', 'afterPane', 'changePane', 'vectorPane'].forEach((n, i) => { map.createPane(n).style.zIndex = 410 + i * 10; });
-  [['sRadar', 412], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['chgPane', 425], ['nisPane', 426], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
+  [['sRadar', 412], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['chgPane', 425], ['nisPane', 426], ['quakePane', 427], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
 
   // ---------- radar colouring: grey radar to a blue, teal and cream ramp (same ramp for both dates) ----------
   const STOPS = [[0, [16, 30, 56]], [0.40, [54, 92, 126]], [0.75, [156, 182, 172]], [1, [240, 236, 216]]];
@@ -699,10 +724,19 @@
       onEachFeature: (f, l) => f.properties && f.properties.name && l.bindTooltip(nameTip(f.properties.name), { direction: 'top', offset: [0, -4] })
     });
   }
-  const tog = { change: $('tChange'), roads: $('tRoads'), villages: $('tVillages'), radar: $('tRadar'), chg: $('tChg'), nis: $('tNis') };
+  const tog = { change: $('tChange'), roads: $('tRoads'), villages: $('tVillages'), radar: $('tRadar'), chg: $('tChg'), nis: $('tNis'), quake: $('tQuake') };
   let nisLayer = null;
   try { const nm = await getJSON('data/nisar/nisar_meta.json'); nisLayer = L.imageOverlay('data/nisar/nisar_hh_overlay.png', nm.overlay_bounds, { pane: 'nisPane', opacity: 0.92 }); } catch (e) { /* optional layer */ }
   if (!nisLayer) { $('tNis').closest('label').style.display = 'none'; }
+  let quakeLayer = null, quakeMeta = null, quakeWasOn = false, quakeSaved = null;
+  try {
+    quakeMeta = await getJSON('data/quake/quake_meta.json');
+    const qImg = L.imageOverlay('data/quake/damage.png', quakeMeta.bounds, { pane: 'quakePane', opacity: 0.8 });
+    const qPl = await loadGeo('data/quake/places.geojson', { pane: 'quakePane', filter: (f) => f.properties.share_flagged >= 0.5, pointToLayer: (f, ll) => L.circleMarker(ll, { pane: 'quakePane', radius: 3.5, color: '#0E1728', weight: 1, fillColor: '#FF6B5B', fillOpacity: 0.95 }).bindTooltip(f.properties.name + ': ' + Math.round(100 * f.properties.share_flagged) + '% of built-up land flagged') });
+    quakeLayer = L.layerGroup([qImg, qPl]);
+    $('qPlaces').textContent = quakeMeta.places_half_flagged + ' of ' + quakeMeta.places_scored;
+  } catch (e) { /* optional layer */ }
+  if (!quakeLayer) { $('tQuake').closest('label').style.display = 'none'; }
   let cur = methods[0], cloudMode = false, cloudPrev = null, tmMode = false;
   function applyLayers() {
     if (tmMode) return;
@@ -711,6 +745,14 @@
     if (tog.villages.checked) cur.villages.addTo(map);
     if (tog.change.checked) { if (!map.hasLayer(change)) change.addTo(map); } else { map.removeLayer(change); }
     $('nisKey').hidden = !tog.nis.checked;
+    if (quakeLayer) {
+      const qOn = tog.quake.checked && !cloudMode, slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1.6;
+      $('quakeKey').hidden = !tog.quake.checked;
+      if (qOn) { if (!map.hasLayer(quakeLayer)) quakeLayer.addTo(map); } else map.removeLayer(quakeLayer);
+      if (qOn && !quakeWasOn) { quakeSaved = [$('eyebrow').textContent, $('place').textContent]; $('eyebrow').textContent = 'Al Haouz earthquake \u00b7 8 Sep 2023 \u00b7 M 6.8'; $('place').textContent = 'Al Haouz'; document.body.dataset.quake = '1'; map.setMaxBounds(null); map.setMinZoom(5); map.flyTo(quakeMeta.centre, 10, { duration: slow }); }
+      if (!qOn && quakeWasOn) { if (quakeSaved) { $('eyebrow').textContent = quakeSaved[0]; $('place').textContent = quakeSaved[1]; } delete document.body.dataset.quake; map._covered = false; cover(); }
+      quakeWasOn = qOn;
+    }
     if (nisLayer) { if (tog.nis.checked && !cloudMode) { if (!map.hasLayer(nisLayer)) nisLayer.addTo(map); } else map.removeLayer(nisLayer); }
     const wantChg = tog.chg.checked && !cloudMode;
     $('chgKey').hidden = !tog.chg.checked;
@@ -813,7 +855,7 @@
 
   const HAZ = {
     flood: { name: 'Flood', live: true, title: 'Flood: built and tested', status: ['up', 'built and tested'], sees: 'Calm open water is dark in radar, so new flood water stands out against land.', need: 'Done: Sen1Floods11 labels, a U-Net, checks in 11 countries, a Morocco case, a NISAR test.', ex: 'Loukkos River, Morocco, 2026 (this app).' },
-    quake: { name: 'Earthquake', title: 'Earthquake damage', status: ['lim', 'roadmap, not built'], sees: 'Collapsed buildings and shifted ground change how radar signal comes back. A drop in how stable the signal is between two dates (coherence), or sudden changes in brightness, point to damaged areas. Interferometry can also measure ground movement.', need: 'Labelled damage maps for training and checking, and radar products that keep the signal phase (HyP3 can order them), not only brightness.', ex: 'A real case a team could test on: Al Haouz, Morocco, 8 September 2023 (magnitude 6.8).' },
+    quake: { name: 'Earthquake', title: 'Earthquake damage', status: ['up', 'first version, checked'], sees: 'Collapsed buildings and shifted ground change how radar signal comes back. A drop in how stable the signal is between two dates (coherence), or sudden changes in brightness, point to damaged areas. Interferometry can also measure ground movement.', need: 'Labelled damage maps for training and checking, and radar products that keep the signal phase (HyP3 can order them), not only brightness.', ex: 'Built after the hackathon by Ikram Al Metalsi for Al Haouz, Morocco, 8 September 2023 (M 6.8): Sentinel-1 coherence loss, checked against 1,663 buildings graded by Copernicus EMS (EMSR695). Damaged areas are flagged 7.3 times more often than undamaged ones; about half of the damaged pixels are found. Tick "Earthquake damage" on the map.' },
     fire: { name: 'Wildfire', live: true, title: 'Wildfire burn scars: built and tested (optical)', status: ['up', 'built, benchmark-tested'], seesLabel: 'What it sees', sees: 'Built with optical images, not radar: a second U-Net reads NASA Harmonized Landsat and Sentinel-2 images taken after a fire and marks the burned land. On 264 test scenes it reaches IoU 0.79, against 0.46 for the NBR fire index (see the Wildfire page). Radar would add fires hidden by smoke and cloud, especially in L-band, the band NISAR carries.', needLabel: 'What is done, what is left', need: 'Done: the HLS Burn Scars labels (MTBS fire perimeters), a U-Net, a test on places never seen in training. Still to do: a Moroccan fire with a reference map, and a radar version.', ex: 'United States fires 2018 to 2021 (benchmark). Next: the July 2022 fires near Larache and Ksar El Kebir.' },
     slide: { name: 'Landslide', title: 'Landslides', status: ['lim', 'roadmap, not built'], sees: 'A slope that slides changes the ground surface, which shows as changes in radar brightness and coherence on steep terrain.', need: 'A labelled landslide inventory, a terrain model for slope and shadow (radar shadow on steep ground can look like change), and a check against the inventory.', ex: 'Mountain regions of Morocco after heavy rain.' },
     oil: { name: 'Oil spill', title: 'Oil spills at sea', status: ['lim', 'roadmap, not built'], sees: 'An oil slick calms the sea surface, so it looks dark in radar, like a patch of flat water.', need: 'Labelled slicks and a way to tell slicks from look-alikes such as calm water and wind shadow. A single radar image can be enough.', ex: 'Any open-ocean spill with labelled images.' },
@@ -889,7 +931,7 @@
       if (!chgLayer) { try { chgLayer = await buildChange(); } catch (e) { /* fine */ } }
       const radarChange = chgLayer && chgLayer._url ? '<div class="stack">' + im(urlA, 'style="opacity:.55"') + im(chgLayer._url) + '</div>' : '';
       return '<div class="pg"><header class="pg-hero"><div><div class="eyeb">Other disasters</div><h1>The engine is general. The classifier is not, yet.</h1><p>Floods are the first hazard we built and checked, because open labelled data exists for them. Most of the pipeline does not care what changed on the ground. Here is what is general, what is not, and what each next disaster would need. Wildfire is now built too, with optical images (see the Wildfire page); the others are plans, not results.</p>' +
-        kpis([['2', 'hazards built and tested: floods (radar) and wildfire (optical)', '#7FD1AE'], ['0', 'results claimed for the other hazards', '#F08A98'], ['3 of 5', 'pipeline steps are not flood-specific']]) + '</div>' +
+        kpis([['3', 'hazards built and tested: floods (radar), wildfire (optical), earthquake damage (radar, first version)', '#7FD1AE'], ['0', 'results claimed for the other hazards', '#F08A98'], ['3 of 5', 'pipeline steps are not flood-specific']]) + '</div>' +
         '<div>' + radarChange + '<div class="figcap" style="font-size:12px;color:var(--muted);margin-top:6px">Real output: the change in radar brightness between our two dates over Ksar El Kebir (blue darker, gold brighter). The same step would run on any disaster. What it cannot say is what caused the change.</div></div></header>' +
         '<h2>What is general, and what is not</h2><div class="pipe">' +
         '<div class="pn"><b>Radar before and after</b>Any place, any date Sentinel-1 covers.<span class="tg any">any disaster</span></div>' +
@@ -897,7 +939,7 @@
         '<div class="pn"><b>Change detection</b>What is new in the second image.<span class="tg any">any disaster</span></div>' +
         '<div class="pn"><b>Clean-up</b>Sea mask and thin shapes are tuned for water.<span class="tg fl">flood only</span></div>' +
         '<div class="pn"><b>Impact</b>Roads and places from OpenStreetMap that touch the change.<span class="tg any">any disaster</span></div></div>' +
-        '<h2>Which disaster next?</h2><p class="lead">Pick one. Flood and wildfire are built; the others are plans, not results.</p><div class="hazrow" id="hazRow">' +
+        '<h2>Which disaster next?</h2><p class="lead">Pick one. Flood, wildfire and earthquake damage are built; the others are plans, not results.</p><div class="hazrow" id="hazRow">' +
         Object.entries(HAZ).map(([k, h]) => '<button type="button" class="hazbtn' + (h.live ? ' live' : '') + '" data-haz="' + k + '" aria-pressed="' + (k === 'quake') + '">' + h.name + '</button>').join('') + '</div>' +
         '<div class="pcard wide" id="hazDetail" style="margin-top:14px">' + hazHtml('quake') + '</div>' +
         '<div class="callout2">Why we show no results for the others: a model needs labelled examples of each hazard and a check against an independent reference, as we did for floods and wildfires. We have not done that for the rest, so we claim nothing for them. The pipeline is built to take them next.</div></div>';
@@ -943,6 +985,7 @@
   const bodyEl = document.body;
 
   function clearLive() {
+    if (tog.quake && tog.quake.checked) { tog.quake.checked = false; applyLayers(); }
     [radB, radA, change].forEach((l) => map.removeLayer(l)); if (chgLayer) map.removeLayer(chgLayer); if (nisLayer) map.removeLayer(nisLayer);
     methods.forEach((m) => { map.removeLayer(m.roads); map.removeLayer(m.villages); });
   }
