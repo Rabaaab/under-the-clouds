@@ -1,0 +1,6 @@
+{
+  "train": 459,
+  "valid": 81,
+  "test": 264,
+  "test_new_tiles": 70
+}

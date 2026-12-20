@@ -221,6 +221,64 @@ Sentinel-2 imaged the Ksar El Kebir plain on 14 February 2026 at 11:11 UTC (NASA
 
 How to read it: 99% of the pixels the radar methods mark as water are water in the optical image too, so what they find is real. But they find only about a third of what the optical image calls water: the thin river corridor, shallow edges and flooded vegetation are missed. The simple threshold scores the same, so this check does **not** separate the model from the threshold. Limits: MNDWI above 0 is a lenient rule (wet fields can pass), the optical image is 7 hours earlier than the radar, and 56% of the scene is not scored. Taking permanent water out makes no difference (IoU 0.334). Figure: [`docs/hls_check_14feb.png`](docs/hls_check_14feb.png). An earlier, cruder check with 250 m MODIS imagery of the same day gave a similar picture (79% of the water it saw was also marked) and is superseded by this one.
 
+## Second hazard: wildfire burn scars
+
+**The real problem:** after a wildfire, responders and forest services need to know quickly how much land burned and where, to plan help, estimate losses, and warn about the next risk. Burned slopes have no roots or plant cover left, so the first heavy rains bring floods and mudflows, which links this hazard to our flood work. Morocco has large forest fires every summer (for example the July 2022 fires near Larache and Ksar El Kebir, the same area as our flood case). Field mapping of a burn takes days. This model maps burned land from one satellite image, and the burned polygons can go into the same roads-and-villages impact step as the flood.
+
+| Item | Value |
+|---|---|
+| Data | **HLS Burn Scars** (NASA IMPACT, Phillips et al., 2023, DOI 10.57967/hf/0956, CC BY 4.0): 804 scenes of 512 x 512 pixels at 30 m from NASA's Harmonized Landsat and Sentinel-2 (HLS v1.4), United States, 2018 to 2021. Burn labels come from MTBS fire perimeters, with burn presence checked by hand |
+| Input | 6 bands in reflectance: Blue, Green, Red, NIR, SWIR 1, SWIR 2 |
+| Labels | 1 burned, 0 not burned, -1 no data (not scored). About 11% of the pixels are burned |
+| Splits | the dataset's `training` folder (540 scenes) is split by **HLS tile** into our train and validation sets (about 15% of the scenes, whole tiles held out, so the same place on another date cannot leak). The dataset's `validation` folder (264 scenes) is our **test** set, used once. `test_new_tiles` is the part of test from tiles that never appear in training, the harder check |
+| Model | the same U-Net (ImageNet-pretrained ResNet-34) and BCE + Dice loss as the flood model, first layer adapted to 6 bands; AdamW with a cosine schedule, random 256 x 256 crops, flips and rotations; best checkpoint by validation IoU |
+| Baseline to beat | the **Normalized Burn Ratio**, NBR = (NIR - SWIR2) / (NIR + SWIR2), the index fire analysts use: burned where NBR is below one cut-off fitted on the train scenes |
+| Fair comparison | NBR cut-off fitted on train; U-Net probability cut-off tuned on validation; both scored once on test, pooled over all valid pixels |
+
+**Results on the 264 test scenes** (Colab T4 run, 18 December 2026, scored once; files in [`experiments/burnscar_run1/`](experiments/burnscar_run1/)):
+
+| Method | IoU | F1 | Precision | Recall |
+|---|---|---|---|---|
+| NBR, cut-off fitted on train (burned if NBR < -0.15) | 0.460 | 0.630 | 0.724 | 0.557 |
+| **U-Net, cut-off 0.5** | **0.790** | **0.883** | 0.865 | 0.901 |
+| U-Net, cut-off tuned on validation (0.6) | 0.790 | 0.883 | 0.877 | 0.889 |
+
+**On the 70 test scenes from places (HLS tiles) never seen in training**, the harder check:
+
+| Method | IoU | F1 | Precision | Recall |
+|---|---|---|---|---|
+| NBR, cut-off fitted on train | 0.401 | 0.572 | 0.671 | 0.499 |
+| **U-Net, cut-off 0.5** | **0.778** | **0.875** | 0.886 | 0.865 |
+| U-Net, cut-off tuned on validation | 0.776 | 0.874 | 0.897 | 0.852 |
+
+How to read this:
+- The U-Net beats the fire index by a wide margin: IoU 0.79 against 0.46 on all test scenes, and 0.78 against 0.40 on new places. It finds 90% of the burned pixels where the index finds 56%, while also making fewer false alarms (precision 0.87 against 0.72).
+- On new places the U-Net loses only 0.01 IoU, so it is not just remembering the places it trained on. The median IoU per scene is 0.84 (all test scenes) and 0.82 (new places).
+- Tuning the probability cut-off on validation (0.6) changes almost nothing, so the model's 0.5 output is already well calibrated for this task.
+- Training: best checkpoint at epoch 34 of 40 (validation IoU 0.797); the validation curve flattens after about epoch 30, with a small gap to training IoU (about 0.87). Settings: learning rate 3e-4, batch 8, 256 x 256 crops. One run only: no repeat with other random seeds yet.
+- The NBR index works pixel by pixel and leaves holes and speckle inside burns (see the figure); the U-Net uses the shape and context around each pixel and maps whole burn scars.
+
+![Burn-scar examples: false colour, reference, NBR and U-Net](docs/burnscar_examples.png)
+
+*Four test scenes picked at random (seed 0): false colour, MTBS reference, NBR baseline, U-Net. In rows 1 and 3 both methods also mark a second burn that the reference does not label (each scene labels only its central fire), which is scored as a false alarm. Row 2 shows a real U-Net false alarm at the bottom edge. Training curve: [`docs/burnscar_curve.png`](docs/burnscar_curve.png).*
+
+Checks on the data and code: the downloader and file layout were checked against the real archive (540 + 264 scenes, 6 float32 reflectance bands, masks holding only -1, 0 and 1 across all 804 files). The tile split gives 459 train, 81 validation and 264 test scenes, 70 of them on tiles never seen in training. On all 459 train scenes the best NBR cut-off is -0.15 (burned below it), with a train IoU of 0.46, so the baseline is a real bar to clear. The full chain (training, evaluation, example figure, `predict` to GeoTIFF and GeoJSON) ran on real scenes, first on a CPU as a check, then the full run on a Colab GPU (the results above). 6 unit tests cover the code with fake files built like the real ones.
+
+**Not done yet:** the web map layer, a repeat run with other random seeds, and any test on a Moroccan fire. Applying the model to a Moroccan fire needs an HLS image after the fire (free from NASA Earthdata, in the same 6 bands) and a reference burn map to score it against. The `predict` command already takes any 6-band HLS GeoTIFF and writes the burned area as a GeoTIFF and as polygons.
+
+**Limits to keep in mind:** a single after-fire image cannot tell a fresh burn from other dark bare ground (dark soil, shadows, recently ploughed fields), which a before/after change model would. The training scenes are all in the United States, so performance in Morocco is unknown until tested. The labels are fire perimeters, which can include unburned islands inside the fire. Each scene labels only the fire it was cut around: another burn in the same picture is labelled "not burned", so it counts as a false alarm for both methods, and the scores are a little pessimistic.
+
+```bash
+python scripts/burnscar.py download --root data/hls_burn_scars        # about 2.6 GB from Hugging Face
+python scripts/burnscar.py train    --root data/hls_burn_scars --epochs 40 --device cuda --out outputs/burnscar_unet.pt
+python scripts/burnscar.py evaluate --root data/hls_burn_scars --checkpoint outputs/burnscar_unet.pt --device cuda \
+    --out outputs/burnscar_eval.json --examples outputs/burnscar_examples.png
+python scripts/burnscar.py predict  --checkpoint outputs/burnscar_unet.pt --image my_hls_scene.tif \
+    --out burned.tif --geojson burned.geojson                             # any 6-band HLS GeoTIFF
+```
+
+On Colab, use [`notebooks/train_burnscar_colab.ipynb`](notebooks/train_burnscar_colab.ipynb). Its last cell packs every result (test numbers, training curve, example maps, logs, settings) into one zip and keeps a copy and the model file on Google Drive.
+
 ## Limitations (stated up front)
 
 - Training labels come from **C-band** (Sentinel-1) data, while NISAR is **L-band**. Open water is dark in both, but **flooded vegetation** is bright in L-band HV (double-bounce), so the model misses it. Tested on a real NISAR scene (Mozambique, Limpopo Jan 2026): precision 0.96 but recall only ~0.33. Full solution requires retraining on L-band labels. See [`experiments/`](experiments/README.md).
@@ -232,7 +290,7 @@ How to read it: 99% of the pixels the radar methods mark as water are water in t
 - The clean-up settings (coastal margin and thin-shape removal) were chosen by looking at the result, not tuned against a reference.
 - Flooded vegetation and very shallow water look grey, not black, in radar, so both methods can miss them.
 
-- **Floods only.** The app's "Other disasters" page shows which pipeline steps are general and what each next hazard (earthquake, wildfire, landslide, oil spill, deforestation) would need; it is a plan and shows no results. Landslides, earthquakes, wildfire, oil spills and deforestation are the roadmap, not built and not tested: each needs labelled examples we do not have. The "Radar change" layer shows any change in radar brightness, but it is not classified by the model. The change-and-impact steps of the pipeline are not flood-specific; only the classifier is.
+- **Floods only in the app.** A wildfire burn-scar model (see "Second hazard") is trained and scored on its benchmark but is not in the web map yet. The app's "Other disasters" page shows which pipeline steps are general and what each next hazard (earthquake, wildfire, landslide, oil spill, deforestation) would need; it is a plan and shows no results. Landslides, earthquakes, wildfire, oil spills and deforestation are the roadmap, not built and not tested: each needs labelled examples we do not have. The "Radar change" layer shows any change in radar brightness, but it is not classified by the model. The change-and-impact steps of the pipeline are not flood-specific; only the classifier is.
 
 ## Repository structure
 
@@ -247,6 +305,7 @@ under-the-clouds/
     model.py        # U-Net (ResNet-34) + BCE/Dice loss
     dataset.py      # chips and the PyTorch dataset
     sen1floods11.py # download, chips, scene-level evaluation (CNN vs baselines)
+    burnscar.py     # wildfire burn scars (HLS): data, NBR baseline, training, evaluation, prediction
     osm.py          # roads and villages from OpenStreetMap
     prepare.py      # radar GeoTIFFs (e.g. HyP3) -> same-grid scenes for run_event
     train.py        # training loop
@@ -259,14 +318,14 @@ under-the-clouds/
     synthetic.py    # fake radar scenes with a known flood (for tests/demo)
     export_web.py   # writes the files the web map reads
     demo.py, event.py
-  scripts/          # run_demo.py, run_event.py, train.py, sen1floods11.py, fetch_osm.py, prepare_scene.py
-  notebooks/        # train_colab.ipynb (Colab / Kaggle GPU training)
+  scripts/          # run_demo.py, run_event.py, train.py, sen1floods11.py, burnscar.py, fetch_osm.py, prepare_scene.py
+  notebooks/        # train_colab.ipynb (flood), train_burnscar_colab.ipynb (wildfire burn scars)
   app/              # web map: before/after slider, Sentinel-1 timeline, flood layer, roads and places
     data/baseline/  # threshold-baseline result for the "Threshold baseline" view
     earth/          # textures for the Earth first screen (generated from Natural Earth outlines)
   tests/
   docs/DATA.md      # how to get the real data (checklist)
-  experiments/      # supplementary NISAR experiments (Ikram): nisar_ksar/, nisar_mozambique/
+  experiments/      # supplementary NISAR experiments (Ikram): nisar_ksar/, nisar_mozambique/; burnscar_run1/ (Aya: wildfire results)
   data/, outputs/   # not committed
 ```
 
@@ -316,7 +375,7 @@ We trained a U-Net with a ResNet-34 encoder (starting from ImageNet weights) on 
 
 ### What has and has not been verified
 
-- **Verified (35 unit tests pass):** preprocessing, threshold baselines, metrics, change logic, clean-up, the U-Net forward pass and loss, training, sliding-window prediction, the roads/villages impact layer, GeoTIFF reading, the web export, and the Sen1Floods11 chip and evaluation code.
+- **Verified (35 flood unit tests pass, plus 6 for the burn-scar model):** preprocessing, threshold baselines, metrics, change logic, clean-up, the U-Net forward pass and loss, training, sliding-window prediction, the roads/villages impact layer, GeoTIFF reading, the web export, and the Sen1Floods11 chip and evaluation code.
 - **Verified against the real dataset (small sample only):** the Sen1Floods11 file layout, units and label values were checked against the official repo and a few real chips. The downloader, chip preparation, a 2-epoch CPU training run and the evaluation script ran end to end on 3 real scenes per split. The numbers from that run are meaningless (tiny data, 2 epochs).
 - **Verified:** the OpenStreetMap download worked on two areas (near Merzouga, and the Ksar El Kebir area for the Moroccan event).
 - **Verified:** the full training run on a Colab GPU, the benchmark and Bolivia scoring, and an end-to-end run on a real Sentinel-1 pair for the Moroccan flood. The web map shows that real result.
@@ -328,7 +387,7 @@ Team "Lunar", NASA Space Apps Challenge 2026, Meknès:
 
 - **Rabab** (repo owner): the model, training, evaluation, the pipeline and this documentation.
 - **Ikram**: the real Moroccan scenes, ASF processing, running the model on them, the coastal clean-up, the road and village impact, and the web map data.
-- **Aya**: the independent reference masks and the first check of the threshold baseline and the model against them.
+- **Aya Driouche**: the independent reference masks and the first check of the threshold baseline and the model against them; the wildfire burn-scar model (HLS Burn Scars data, NBR baseline, training and evaluation).
 
 ## AI tools disclosure
 
@@ -341,6 +400,7 @@ AI tools were used during the project, as required by the NASA Space Apps submis
 - Land outline for the coastal mask: Natural Earth.
 - Earth textures and the optional basemaps: NASA Blue Marble (Next Generation, with bathymetry), VIIRS Black Marble 2016, VIIRS Suomi NPP true colour of 8 Feb 2026 (the cloud layer on the Earth) and MODIS Terra true colour, via NASA GIBS (Global Imagery Browse Services) and NASA Visible Earth. We acknowledge the use of imagery provided by services from NASA's GIBS, part of NASA's Earth Science Data and Information System (ESDIS).
 - Flood benchmark: Sen1Floods11 (Bonafilia et al., 2020), Sentinel-1 scenes with hand-labelled water.
+- Wildfire benchmark: HLS Burn Scars (Phillips, Roy, Ankur, Ramachandran, 2023; NASA IMPACT), DOI 10.57967/hf/0956, CC BY 4.0; burn perimeters from Monitoring Trends in Burn Severity (MTBS).
 - Zenodo SAR Morocco Flood Dataset (CC BY 4.0), DOI 10.5281/zenodo.22964153: independent semi-automatic water masks used for a preliminary check.
 - Mozambique flood reference: Copernicus Emergency Management Service (© 2026 European Union), activation EMSR857.
 - Road and village data: © OpenStreetMap contributors.

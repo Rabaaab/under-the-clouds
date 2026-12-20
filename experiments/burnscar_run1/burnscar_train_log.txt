@@ -1,0 +1,43 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+459 train scenes, 81 validation scenes (held-out tiles); device cuda
+epoch=1 train_loss=1.0530 train_iou=0.4701 val_loss=0.9067 val_iou=0.5760 val_f1=0.7310
+epoch=2 train_loss=0.6955 train_iou=0.6742 val_loss=0.6686 val_iou=0.6849 val_f1=0.8130
+epoch=3 train_loss=0.5853 train_iou=0.7052 val_loss=0.5807 val_iou=0.6823 val_f1=0.8111
+epoch=4 train_loss=0.5551 train_iou=0.6961 val_loss=0.6292 val_iou=0.6458 val_f1=0.7848
+epoch=5 train_loss=0.5164 train_iou=0.7092 val_loss=0.5271 val_iou=0.7220 val_f1=0.8385
+epoch=6 train_loss=0.4647 train_iou=0.7325 val_loss=0.4796 val_iou=0.7153 val_f1=0.8340
+epoch=7 train_loss=0.4137 train_iou=0.7689 val_loss=0.4541 val_iou=0.7036 val_f1=0.8260
+epoch=8 train_loss=0.4427 train_iou=0.7415 val_loss=0.4153 val_iou=0.7384 val_f1=0.8495
+epoch=9 train_loss=0.3595 train_iou=0.8028 val_loss=0.4396 val_iou=0.7364 val_f1=0.8482
+epoch=10 train_loss=0.3879 train_iou=0.7780 val_loss=0.4725 val_iou=0.7437 val_f1=0.8530
+epoch=11 train_loss=0.3498 train_iou=0.8005 val_loss=0.3751 val_iou=0.7560 val_f1=0.8610
+epoch=12 train_loss=0.3580 train_iou=0.7932 val_loss=0.4633 val_iou=0.7067 val_f1=0.8281
+epoch=13 train_loss=0.3651 train_iou=0.7870 val_loss=0.3781 val_iou=0.7589 val_f1=0.8629
+epoch=14 train_loss=0.3730 train_iou=0.7874 val_loss=0.3676 val_iou=0.7640 val_f1=0.8662
+epoch=15 train_loss=0.2994 train_iou=0.8430 val_loss=0.3538 val_iou=0.7669 val_f1=0.8681
+epoch=16 train_loss=0.3177 train_iou=0.8251 val_loss=0.4222 val_iou=0.7138 val_f1=0.8330
+epoch=17 train_loss=0.3420 train_iou=0.8010 val_loss=0.3951 val_iou=0.7272 val_f1=0.8421
+epoch=18 train_loss=0.3002 train_iou=0.8348 val_loss=0.3470 val_iou=0.7625 val_f1=0.8653
+epoch=19 train_loss=0.2795 train_iou=0.8435 val_loss=0.3947 val_iou=0.7412 val_f1=0.8514
+epoch=20 train_loss=0.3092 train_iou=0.8239 val_loss=0.3706 val_iou=0.7634 val_f1=0.8658
+epoch=21 train_loss=0.3019 train_iou=0.8223 val_loss=0.3665 val_iou=0.7513 val_f1=0.8580
+epoch=22 train_loss=0.2929 train_iou=0.8396 val_loss=0.3466 val_iou=0.7638 val_f1=0.8661
+epoch=23 train_loss=0.2572 train_iou=0.8548 val_loss=0.3324 val_iou=0.7781 val_f1=0.8752
+epoch=24 train_loss=0.2766 train_iou=0.8436 val_loss=0.3619 val_iou=0.7680 val_f1=0.8688
+epoch=25 train_loss=0.2636 train_iou=0.8552 val_loss=0.3288 val_iou=0.7727 val_f1=0.8718
+epoch=26 train_loss=0.2537 train_iou=0.8555 val_loss=0.3323 val_iou=0.7697 val_f1=0.8698
+epoch=27 train_loss=0.2779 train_iou=0.8453 val_loss=0.3171 val_iou=0.7874 val_f1=0.8811
+epoch=28 train_loss=0.2492 train_iou=0.8572 val_loss=0.3146 val_iou=0.7882 val_f1=0.8816
+epoch=29 train_loss=0.2471 train_iou=0.8572 val_loss=0.3434 val_iou=0.7787 val_f1=0.8756
+epoch=30 train_loss=0.2394 train_iou=0.8660 val_loss=0.3037 val_iou=0.7920 val_f1=0.8839
+epoch=31 train_loss=0.2396 train_iou=0.8654 val_loss=0.3076 val_iou=0.7881 val_f1=0.8815
+epoch=32 train_loss=0.2669 train_iou=0.8495 val_loss=0.3088 val_iou=0.7857 val_f1=0.8800
+epoch=33 train_loss=0.2339 train_iou=0.8741 val_loss=0.3028 val_iou=0.7882 val_f1=0.8815
+epoch=34 train_loss=0.2493 train_iou=0.8579 val_loss=0.2950 val_iou=0.7968 val_f1=0.8869
+epoch=35 train_loss=0.2308 train_iou=0.8689 val_loss=0.3018 val_iou=0.7942 val_f1=0.8853
+epoch=36 train_loss=0.2240 train_iou=0.8750 val_loss=0.3106 val_iou=0.7881 val_f1=0.8815
+epoch=37 train_loss=0.2342 train_iou=0.8655 val_loss=0.3050 val_iou=0.7933 val_f1=0.8847
+epoch=38 train_loss=0.2292 train_iou=0.8738 val_loss=0.3113 val_iou=0.7867 val_f1=0.8806
+epoch=39 train_loss=0.2344 train_iou=0.8696 val_loss=0.3052 val_iou=0.7942 val_f1=0.8853
+epoch=40 train_loss=0.2447 train_iou=0.8589 val_loss=0.3074 val_iou=0.7893 val_f1=0.8822
+best validation IoU 0.7968; saved to outputs/burnscar_unet.pt

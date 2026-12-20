@@ -1,0 +1,108 @@
+{
+  "run_name": "burnscar_run1",
+  "saved_utc": "20261218_0052",
+  "settings": {
+    "epochs": 40,
+    "batch_size": 8,
+    "lr": 0.0003,
+    "crop": 256
+  },
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "segmentation_models_pytorch": "0.6.0",
+    "rasterio": "1.5.2",
+    "numpy": "2.4.6"
+  },
+  "code_commit": null,
+  "code_uncommitted_changes": false,
+  "checkpoint": {
+    "best_epoch": 34,
+    "best_val_iou": 0.7967639648891955,
+    "encoder": "resnet34",
+    "band_stats": {
+      "mean": [
+        0.05102823474907681,
+        0.07598822789411136,
+        0.09358643734703444,
+        0.20902567926056995,
+        0.23120886542423688,
+        0.16812480884723502
+      ],
+      "std": [
+        0.027728131937938064,
+        0.034673402547150046,
+        0.05244517253447003,
+        0.06899365380153634,
+        0.09045633275667211,
+        0.08071939467874645
+      ],
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ]
+    },
+    "val_tiles": [
+      "T10SFE",
+      "T10TFK",
+      "T11SLB",
+      "T11SNB",
+      "T11TLE",
+      "T11TLL",
+      "T11TLN",
+      "T11TMJ",
+      "T11TNF",
+      "T11TPK",
+      "T11TPN",
+      "T12RVV",
+      "T12RXV",
+      "T12STC",
+      "T12STG",
+      "T12SUH",
+      "T12TUM",
+      "T12TWK",
+      "T12TYT",
+      "T13SEB",
+      "T13SGB",
+      "T13TEG",
+      "T13TEL",
+      "T13UDP",
+      "T14RMV",
+      "T14RPQ",
+      "T14RPR",
+      "T14SLE",
+      "T14SLF",
+      "T14SQF",
+      "T15RTN",
+      "T15RXQ",
+      "T15SXA",
+      "T16RGU",
+      "T16TGQ",
+      "T17RLP",
+      "T17RMJ",
+      "T17RML",
+      "T17SKT",
+      "T17SKU",
+      "T17SLV",
+      "T17SPS",
+      "T17SQD",
+      "T18TXQ"
+    ],
+    "size_mb": 98.0
+  },
+  "files_included": [
+    "burnscar_eval.json",
+    "burnscar_unet.history.json",
+    "burnscar_curve.png",
+    "burnscar_examples.png",
+    "burnscar_train_log.txt",
+    "burnscar_eval_log.txt",
+    "burnscar_splits.json"
+  ],
+  "files_missing": []
+}
