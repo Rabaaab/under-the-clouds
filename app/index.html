@@ -213,6 +213,22 @@
   body.touring[data-ts="4"] .tour { left: auto; right: 44px; transform: none; width: 390px; bottom: 196px; }
   body.touring .chips { bottom: 262px; } body.touring .rank { bottom: 262px; } body.touring .schips { bottom: 440px; }
   .sw .ns { width: 14px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #10203A, #9CB6AC); }
+  .sw .qk { width: 12px; height: 12px; border-radius: 3px; background: #FF5A4E; }
+  body:not([data-quake]) #qchips, body:not([data-quake]) #qinfo, body:not([data-quake]) #qtl { display: none !important; }
+  body[data-quake] .ui.chips:not(#qchips), body[data-quake] .title .links, body[data-quake] .ui.timeline, body[data-quake] #seg, body[data-quake] #divider { display: none !important; }
+  .ui.side .legend { max-height: min(58vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+  .qinfo { margin-top: 10px; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.45; color: #C9D6E6; max-width: 330px; }
+  .qinfo summary { cursor: pointer; color: var(--gold); font-weight: 600; list-style: none; }
+  .qinfo summary::-webkit-details-marker { display: none; }
+  .qinfo summary::after { content: ' \2193'; } .qinfo details[open] summary::after { content: ' \2191'; }
+  .qinfo details div { margin-top: 6px; font-size: 12.5px; }
+  body[data-quake] #qchips { bottom: 80px; gap: 8px; }
+  #qchips .chip { padding: 8px 14px; } #qchips .chip .v { font-size: 18px; } #qchips .chip .l { font-size: 11.5px; }
+  .qbar { left: 50%; transform: translateX(-50%); bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 999px; font-size: 13px; color: #C9D6E6; white-space: nowrap; }
+  .qbar .qd { display: flex; align-items: center; gap: 7px; font-weight: 600; color: #F4F8FF; }
+  .qbar .qd i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: block; }
+  .qbar .qd.q i { background: #FF5A4E; box-shadow: 0 0 0 4px rgba(255,90,78,.25); }
+  .qbar .qline { width: 34px; height: 1.5px; background: rgba(255,255,255,.25); }
   .tabs { flex-wrap: wrap; }
   .tm { left: 44px; right: 44px; bottom: 34px; border-radius: 24px; padding: 14px 22px 14px; z-index: 710; background: rgba(14,23,40,.84); }
   .tm[hidden] { display: none; }
@@ -419,6 +435,44 @@
     body.touring .chips { bottom: 300px; } body.touring .rank { display: none; } body.touring .schips { bottom: 300px; }
     body.touring[data-ts="4"] .tour { left: 12px; right: 12px; width: auto; bottom: 12px; }
   }
+  /* hero design v2 */
+  .hero { isolation: isolate; }
+  .hero::before { content: ''; position: absolute; left: 50%; top: -30px; width: min(1100px, 96vw); height: calc(100% + 70px); transform: translateX(-50%); z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, rgba(5,10,22,.78) 0%, rgba(5,10,22,.55) 45%, rgba(5,10,22,0) 72%); }
+  .hero h1, .hero p, .hero .eyeb { text-shadow: 0 2px 16px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); }
+  .hero p { color: #EAF1FA; }
+  .hero .cta > :not(#ctaExplore) { display: none !important; }
+  .hero .cta #ctaExplore { padding: 0 34px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  .efigs { display: none !important; }
+  .efoot .micro .dk { display: inline-flex; align-items: center; gap: 6px; margin: 0 7px; white-space: nowrap; }
+  .efoot .micro .dk i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #0E1728; display: inline-block; }
+  /* ---- design v3 ---- */
+  .callout { width: 330px; padding: 18px 20px; border-radius: 20px; }
+  .callout .ct { font-size: 27px; margin-top: 6px; }
+  .callout .cp { font-size: 13.5px; line-height: 1.45; margin-top: 8px; }
+  .callout .cb { margin-top: 14px; gap: 6px; }
+  .callout .pri { height: 42px; padding: 0 20px; font-size: 14px; }
+  .callout .lnk { padding: 2px 0; font-size: 12.5px; }
+  .cf.hz { display: grid !important; gap: 6px; margin: 12px 0 0; }
+  .cf.hz > div { display: grid; grid-template-columns: 8px auto 1fr; column-gap: 9px; align-items: center; padding: 7px 11px; border-radius: 11px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+  .cf.hz i { width: 8px; height: 8px; border-radius: 50%; grid-row: span 2; }
+  .cf.hz b { font: 600 13px var(--sans) !important; color: #fff; margin: 0 !important; }
+  .cf.hz span { font-size: 11.5px; color: #9FB2C8; }
+  .cf.hz em { grid-column: 2 / 4; font-style: normal; font-size: 12px; color: #DCE6F2; }
+  .ui.zoom, .lay:has(#tRadar), .lay:has(#tChg), #chgKey, .side .bm, #cloudBtn, #fireBtn { display: none !important; }
+  .firerow { width: 100%; text-align: left; margin-top: 4px; padding-top: 8px !important; border-top: 1px solid rgba(255,255,255,.1); color: #F0A36B; }
+  .firerow:hover .t { color: #FFC08A; }
+  .sw .fr { width: 12px; height: 12px; border-radius: 3px; background: #F0A36B; }
+  .firerow .ar { flex: none; width: 18px; text-align: center; }
+  .leaflet-sRadar-pane { display: none; }
+  .timeline { left: max(44px, calc(50% - 470px)); right: max(44px, calc(50% - 470px)); height: 82px; padding: 9px 20px; border-radius: 16px; }
+  .timeline .micro { font-size: 10px; }
+  .tlline { top: 44px; } .tlband { top: 38px; height: 12px; }
+  .tk { top: 44px; font-size: 11px; gap: 5px; } .tkl { top: 25px; font-size: 9.5px; }
+  .tlnote { display: none; }
+  .credit { left: 4px; bottom: -17px; max-width: none; font-size: 9.5px; white-space: nowrap; opacity: .8; }
+  .chips { bottom: 128px; } .method { bottom: 204px; }
+  @media (max-width: 860px) { .timeline { left: 12px; right: 12px; height: 92px; } .chips { bottom: 116px; } .method { bottom: 232px; } }
 </style>
 </head>
 <body data-view="live">
@@ -430,19 +484,19 @@
 <div class="ui hero earthui">
   <div class="eyeb">NASA Space Apps 2026 &middot; Dancing with the SARs</div>
   <h1>Radar sees what clouds hide.</h1>
-  <p>A global flood mapper for satellite radar. A neural network finds flooded land through cloud, checked on 11 floods in 11 countries, with a live case in Morocco. A second model maps wildfire burn scars.</p>
+  <p>A global flood mapper for satellite radar. A neural network finds flooded land through cloud, checked on 11 floods in 11 countries, with a live case in Morocco. We also map wildfire burn scars and earthquake damage.</p>
   <div class="cta"><button class="pri" id="ctaExplore">Explore Morocco 2026</button><button class="sec" id="ctaTour">60-second tour</button><button class="sec" id="ctaFire">Wildfire model</button><button class="sec" data-open="how">How it works</button></div>
 </div>
 <div class="ui efoot earthui">
   <div class="efigs"><div class="chip gl"><span class="v out" id="eArea">&ndash;</span><span class="l">floods in 11 countries, checked</span></div><div class="chip gl"><span class="v out" id="eRoad">&ndash;</span><span class="l">on 90 held-out scenes</span></div><div class="chip gl"><span class="v out" id="ePlaces">&ndash;</span><span class="l">live case, Morocco 2026</span></div></div>
-  <div class="micro" style="color:#C9D6E6;text-shadow:0 1px 6px rgba(0,0,0,.7)">Click a marker: white dots are benchmark floods, the orange one is the live case &middot; drag to turn the Earth</div>
+  <div class="micro" style="color:#C9D6E6;text-shadow:0 1px 6px rgba(0,0,0,.7)">Click a dot:<span class="dk"><i style="background:#D35F3F;border-color:#fff"></i>Morocco flood 2026</span><span class="dk"><i style="background:#F4F8FF"></i>benchmark floods</span><span class="dk"><i style="background:#FF6B5B"></i>Al Haouz earthquake</span><span class="dk"><i style="background:#7FD1AE"></i>NISAR test, Mozambique</span><span class="dk"><i style="background:#FFA94D"></i>wildfire scenes, USA</span><span class="dk"><i style="background:#FFA94D"></i>wildfire scenes, USA</span>&middot; drag to turn the Earth</div>
 </div>
 <div class="callout gl" id="callout" role="region" aria-label="Ksar El Kebir">
   <div class="eyeb" id="cEyebrow">Flood map</div>
   <div class="ct out" id="cTitle">Ksar El Kebir</div>
   <p class="cp">Sentinel-1 radar from before and after the flood. New flooding found by a neural network.</p>
   <div class="cf"><span><b id="cArea">&ndash;</b> km&sup2;</span><span><b id="cRoad">&ndash;</b> km road</span><span><b id="cPlaces">&ndash;</b> places</span></div>
-  <div class="cb"><button class="pri" id="openMapBtn">Open the flood map &rarr;</button><button class="lnk" id="cloudCta" style="color:var(--gold)">See the cloud test: optical vs radar</button><button class="lnk" id="backEarthBtn">Back to the Earth</button></div>
+  <div class="cb"><button class="pri" id="openMapBtn">Open the flood map &rarr;</button><button class="lnk" id="qkCta" style="color:#FF6B5B">Earthquake damage map</button><button class="lnk" id="fireCta" style="color:#FFA94D">Wildfire model</button><button class="lnk" id="cloudCta" style="color:var(--gold)">See the cloud test: optical vs radar</button><button class="lnk" id="backEarthBtn">Back to the Earth</button></div>
 </div>
 
 <div class="ui tm gl mapui liveonly" id="tm" hidden>
@@ -479,6 +533,7 @@
     <button class="wlink liveonly" id="worldBtn" type="button"><span class="lg">Compare with </span>11 floods<span class="lg"> in other countries</span> &rarr;</button>
     <button class="wlink liveonly" id="fireBtn" type="button" style="color:#F0A36B">Wildfire<span class="lg"> burn scars: our second model</span> &rarr;</button>
   </div>
+  <div class="qinfo" id="qinfo"><div>Radar shows where the ground surface changed after the quake. <span style="color:var(--gold)">Likely changed, not confirmed destroyed.</span></div><details><summary>How it was checked</summary><div>Against 1,663 buildings graded by Copernicus EMS: damaged areas are flagged 7.3&times; more often than undamaged ones, and about half of the damaged pixels are found. Agrees with NASA ARIA (ALOS-2) at village level (rank correlation 0.67). Sentinel-1: 30 Aug and 11 Sep 2023 (path 154), 3 and 15 Sep (path 045). A damage proxy after the event, not a prediction.</div></details></div>
 </div>
 
 <div class="ui cloudnote gl mapui liveonly" id="cloudNote" hidden><span id="cloudMsg">NASA's optical image of 8 Feb 2026 is covered by cloud. The radar sees the flood anyway.</span>
@@ -499,6 +554,9 @@
     <div class="chgkey" id="chgKey" hidden><i class="bar"></i><div class="lab"><span>darker</span><span>no change</span><span>brighter</span></div><p>Any change between the two dates, not only water. Not a flood map.</p></div>
     <label class="lay" title="NASA-ISRO NISAR L-band radar, 25 October 2026, eight months after the flood. Open water only."><input type="checkbox" id="tNis"><span class="sw"><i class="ns"></i></span><span class="t">NISAR L-band radar</span><span class="ck"></span></label>
     <div class="chgkey" id="nisKey" hidden><p>NISAR, 25 Oct 2026, eight months after the flood. Open water only. Not the flood, not our trained model.</p></div>
+    <label class="lay" title="Al Haouz earthquake, 8 September 2023. Damage proxy after the quake, not a prediction."><input type="checkbox" id="tQuake"><span class="sw"><i class="qk"></i></span><span class="t">Earthquake damage (Al Haouz 2023)</span><span class="ck"></span></label>
+    <div class="chgkey" id="quakeKey" hidden><p>Red: built-up land that changed after the quake. Likely changed, not confirmed destroyed.</p></div>
+    <button type="button" class="lay firerow" id="fireLeg"><span class="sw"><i class="fr"></i></span><span class="t">Wildfire burn scars: our second model</span><span class="ar">&rarr;</span></button>
     <div class="bm"><span class="micro">Basemap &middot; NASA imagery</span><div class="bmseg" id="bmseg" role="radiogroup" aria-label="Basemap"><button type="button" role="radio" aria-checked="true" data-bm="osm">Dark</button><button type="button" role="radio" aria-checked="false" data-bm="bm">Blue Marble</button><button type="button" role="radio" aria-checked="false" data-bm="tc">True colour</button></div></div>
   </div>
   <div class="placespanel gl" id="placesPanel" role="region" aria-label="Places near the flood">
@@ -513,8 +571,14 @@
   <div class="chip gl"><span class="v out"><span id="nRoad">0</span><small>km</small></span><span class="l">road in flooded areas</span></div>
   <button class="chip gl" id="placesBtn" type="button" aria-expanded="false" aria-controls="placesPanel"><span class="v out"><span id="nPlaces">0</span></span><span class="l" id="lPlaces">places within 500 m &middot; show list</span></button>
 </div>
+<div class="ui chips mapui liveonly" id="qchips">
+  <div class="chip gl"><span class="v out">1,663</span><span class="l">buildings checked (Copernicus EMS)</span></div>
+  <div class="chip gl"><span class="v out">7.3&times;</span><span class="l">damaged flagged more than undamaged</span></div>
+  <div class="chip gl"><span class="v out"><span id="qPlaces">&ndash;</span></span><span class="l">villages with half or more flagged</span></div>
+</div>
 <div class="ui zoom gl mapui"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
 
+<div class="ui gl mapui liveonly qbar" id="qtl"><span class="micro">Sentinel-1</span><span class="qd"><i></i>30 Aug</span><span class="qline"></span><span class="qd q"><i></i>8 Sep &middot; M 6.8</span><span class="qline"></span><span class="qd"><i></i>11 Sep</span><span class="micro" style="color:var(--gold)">after the event</span></div>
 <div class="ui timeline gl mapui liveonly">
   <div class="row"><span class="micro" id="tlTitle" style="color:#C9D6E6">Sentinel-1 passes &middot; one every 6 days</span><span class="micro" id="badge" style="color:var(--gold)">Model estimate &middot; not independently verified</span></div>
   <div class="tlbar" id="tlbar"></div>
@@ -581,10 +645,14 @@
   const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'basemap' }).addTo(map);
   const centre = [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2];
   let viewBounds = bounds, basemapKey = 'osm';
-  const cover = () => { map.invalidateSize(); const vb = L.latLngBounds(viewBounds), z = map.getBoundsZoom(vb, true); map.setMinZoom(Math.max(3, z - 4)); map.setMaxBounds([[vb.getSouth() - 3, vb.getWest() - 4], [vb.getNorth() + 3, vb.getEast() + 4]]); if (!map._covered) { map.setView(vb.getCenter(), z, { animate: false }); map._covered = true; } updateClip(); };
+  const cover = () => { map.invalidateSize(); const vb = L.latLngBounds(viewBounds), z = map.getBoundsZoom(vb, true); map.setMinZoom(2); map.setMaxBounds(null); if (!map._covered) { map.setView(vb.getCenter(), z, { animate: false }); map._covered = true; } updateClip(); };
   map.setView(centre, 11);
   ['beforePane', 'afterPane', 'changePane', 'vectorPane'].forEach((n, i) => { map.createPane(n).style.zIndex = 410 + i * 10; });
+<<<<<<< HEAD
   [['sRadar', 412], ['sPre', 414], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['sSev', 444], ['sNdvi', 443], ['sUnc', 447], ['chgPane', 425], ['nisPane', 426], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
+=======
+  [['sRadar', 412], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['chgPane', 425], ['nisPane', 426], ['quakePane', 427], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
+>>>>>>> origin/main
 
   // ---------- radar colouring: grey radar to a blue, teal and cream ramp (same ramp for both dates) ----------
   const STOPS = [[0, [16, 30, 56]], [0.40, [54, 92, 126]], [0.75, [156, 182, 172]], [1, [240, 236, 216]]];
@@ -725,10 +793,19 @@
       onEachFeature: (f, l) => f.properties && f.properties.name && l.bindTooltip(nameTip(f.properties.name), { direction: 'top', offset: [0, -4] })
     });
   }
-  const tog = { change: $('tChange'), roads: $('tRoads'), villages: $('tVillages'), radar: $('tRadar'), chg: $('tChg'), nis: $('tNis') };
+  const tog = { change: $('tChange'), roads: $('tRoads'), villages: $('tVillages'), radar: $('tRadar'), chg: $('tChg'), nis: $('tNis'), quake: $('tQuake') };
   let nisLayer = null;
   try { const nm = await getJSON('data/nisar/nisar_meta.json'); nisLayer = L.imageOverlay('data/nisar/nisar_hh_overlay.png', nm.overlay_bounds, { pane: 'nisPane', opacity: 0.92 }); } catch (e) { /* optional layer */ }
   if (!nisLayer) { $('tNis').closest('label').style.display = 'none'; }
+  let quakeLayer = null, quakeMeta = null, quakeWasOn = false, quakeSaved = null;
+  try {
+    quakeMeta = await getJSON('data/quake/quake_meta.json');
+    const qImg = L.imageOverlay('data/quake/damage.png', quakeMeta.bounds, { pane: 'quakePane', opacity: 0.8 });
+    const qPl = await loadGeo('data/quake/places.geojson', { pane: 'quakePane', filter: (f) => f.properties.share_flagged >= 0.5, pointToLayer: (f, ll) => L.circleMarker(ll, { pane: 'quakePane', radius: 3.5, color: '#0E1728', weight: 1, fillColor: '#FF6B5B', fillOpacity: 0.95 }).bindTooltip(f.properties.name + ': ' + Math.round(100 * f.properties.share_flagged) + '% of built-up land flagged') });
+    quakeLayer = L.layerGroup([qImg, qPl]);
+    $('qPlaces').textContent = quakeMeta.places_half_flagged + ' of ' + quakeMeta.places_scored;
+  } catch (e) { /* optional layer */ }
+  if (!quakeLayer) { $('tQuake').closest('label').style.display = 'none'; }
   let cur = methods[0], cloudMode = false, cloudPrev = null, tmMode = false;
   function applyLayers() {
     if (tmMode) return;
@@ -737,6 +814,14 @@
     if (tog.villages.checked) cur.villages.addTo(map);
     if (tog.change.checked) { if (!map.hasLayer(change)) change.addTo(map); } else { map.removeLayer(change); }
     $('nisKey').hidden = !tog.nis.checked;
+    if (quakeLayer) {
+      const qOn = tog.quake.checked && !cloudMode, slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1.6;
+      $('quakeKey').hidden = !tog.quake.checked;
+      if (qOn) { if (!map.hasLayer(quakeLayer)) quakeLayer.addTo(map); } else map.removeLayer(quakeLayer);
+      if (qOn && !quakeWasOn) { quakeSaved = [$('eyebrow').textContent, $('place').textContent]; $('eyebrow').textContent = 'Al Haouz earthquake \u00b7 8 Sep 2023 \u00b7 M 6.8'; $('place').textContent = 'Al Haouz'; document.body.dataset.quake = '1'; map.setMaxBounds(null); map.setMinZoom(5); map.flyTo(quakeMeta.centre, 10, { duration: slow }); }
+      if (!qOn && quakeWasOn) { if (quakeSaved) { $('eyebrow').textContent = quakeSaved[0]; $('place').textContent = quakeSaved[1]; } delete document.body.dataset.quake; map._covered = false; cover(); }
+      quakeWasOn = qOn;
+    }
     if (nisLayer) { if (tog.nis.checked && !cloudMode) { if (!map.hasLayer(nisLayer)) nisLayer.addTo(map); } else map.removeLayer(nisLayer); }
     const wantChg = tog.chg.checked && !cloudMode;
     $('chgKey').hidden = !tog.chg.checked;
@@ -839,7 +924,7 @@
 
   const HAZ = {
     flood: { name: 'Flood', live: true, title: 'Flood: built and tested', status: ['up', 'built and tested'], sees: 'Calm open water is dark in radar, so new flood water stands out against land.', need: 'Done: Sen1Floods11 labels, a U-Net, checks in 11 countries, a Morocco case, a NISAR test.', ex: 'Loukkos River, Morocco, 2026 (this app).' },
-    quake: { name: 'Earthquake', title: 'Earthquake damage', status: ['lim', 'roadmap, not built'], sees: 'Collapsed buildings and shifted ground change how radar signal comes back. A drop in how stable the signal is between two dates (coherence), or sudden changes in brightness, point to damaged areas. Interferometry can also measure ground movement.', need: 'Labelled damage maps for training and checking, and radar products that keep the signal phase (HyP3 can order them), not only brightness.', ex: 'A real case a team could test on: Al Haouz, Morocco, 8 September 2023 (magnitude 6.8).' },
+    quake: { name: 'Earthquake', title: 'Earthquake damage', status: ['up', 'first version, checked'], sees: 'Collapsed buildings and shifted ground change how radar signal comes back. A drop in how stable the signal is between two dates (coherence), or sudden changes in brightness, point to damaged areas. Interferometry can also measure ground movement.', need: 'Labelled damage maps for training and checking, and radar products that keep the signal phase (HyP3 can order them), not only brightness.', ex: 'Built after the hackathon by Ikram Al Metalsi for Al Haouz, Morocco, 8 September 2023 (M 6.8): Sentinel-1 coherence loss, checked against 1,663 buildings graded by Copernicus EMS (EMSR695). Damaged areas are flagged 7.3 times more often than undamaged ones; about half of the damaged pixels are found. Tick "Earthquake damage" on the map.' },
     fire: { name: 'Wildfire', live: true, title: 'Wildfire burn scars: built and tested (optical)', status: ['up', 'built, benchmark-tested'], seesLabel: 'What it sees', sees: 'Built with optical images, not radar: a second U-Net reads NASA Harmonized Landsat and Sentinel-2 images taken after a fire and marks the burned land. On 264 test scenes it reaches IoU 0.79, against 0.46 for the NBR fire index (see the Wildfire page). Radar would add fires hidden by smoke and cloud, especially in L-band, the band NISAR carries.', needLabel: 'What is done, what is left', need: 'Done: the HLS Burn Scars labels (MTBS fire perimeters), a U-Net, a test on places never seen in training. Still to do: a Moroccan fire with a reference map, and a radar version.', ex: 'United States fires 2018 to 2021 (benchmark). Next: the July 2022 fires near Larache and Ksar El Kebir.' },
     slide: { name: 'Landslide', title: 'Landslides', status: ['lim', 'roadmap, not built'], sees: 'A slope that slides changes the ground surface, which shows as changes in radar brightness and coherence on steep terrain.', need: 'A labelled landslide inventory, a terrain model for slope and shadow (radar shadow on steep ground can look like change), and a check against the inventory.', ex: 'Mountain regions of Morocco after heavy rain.' },
     oil: { name: 'Oil spill', title: 'Oil spills at sea', status: ['lim', 'roadmap, not built'], sees: 'An oil slick calms the sea surface, so it looks dark in radar, like a patch of flat water.', need: 'Labelled slicks and a way to tell slicks from look-alikes such as calm water and wind shadow. A single radar image can be enough.', ex: 'Any open-ocean spill with labelled images.' },
@@ -989,7 +1074,7 @@
       if (!chgLayer) { try { chgLayer = await buildChange(); } catch (e) { /* fine */ } }
       const radarChange = chgLayer && chgLayer._url ? '<div class="stack">' + im(urlA, 'style="opacity:.55"') + im(chgLayer._url) + '</div>' : '';
       return '<div class="pg"><header class="pg-hero"><div><div class="eyeb">Other disasters</div><h1>The engine is general. The classifier is not, yet.</h1><p>Floods are the first hazard we built and checked, because open labelled data exists for them. Most of the pipeline does not care what changed on the ground. Here is what is general, what is not, and what each next disaster would need. Wildfire is now built too, with optical images (see the Wildfire page); the others are plans, not results.</p>' +
-        kpis([['2', 'hazards built and tested: floods (radar) and wildfire (optical)', '#7FD1AE'], ['0', 'results claimed for the other hazards', '#F08A98'], ['3 of 5', 'pipeline steps are not flood-specific']]) + '</div>' +
+        kpis([['3', 'hazards built and tested: floods (radar), wildfire (optical), earthquake damage (radar, first version)', '#7FD1AE'], ['0', 'results claimed for the other hazards', '#F08A98'], ['3 of 5', 'pipeline steps are not flood-specific']]) + '</div>' +
         '<div>' + radarChange + '<div class="figcap" style="font-size:12px;color:var(--muted);margin-top:6px">Real output: the change in radar brightness between our two dates over Ksar El Kebir (blue darker, gold brighter). The same step would run on any disaster. What it cannot say is what caused the change.</div></div></header>' +
         '<h2>What is general, and what is not</h2><div class="pipe">' +
         '<div class="pn"><b>Radar before and after</b>Any place, any date Sentinel-1 covers.<span class="tg any">any disaster</span></div>' +
@@ -997,7 +1082,7 @@
         '<div class="pn"><b>Change detection</b>What is new in the second image.<span class="tg any">any disaster</span></div>' +
         '<div class="pn"><b>Clean-up</b>Sea mask and thin shapes are tuned for water.<span class="tg fl">flood only</span></div>' +
         '<div class="pn"><b>Impact</b>Roads and places from OpenStreetMap that touch the change.<span class="tg any">any disaster</span></div></div>' +
-        '<h2>Which disaster next?</h2><p class="lead">Pick one. Flood and wildfire are built; the others are plans, not results.</p><div class="hazrow" id="hazRow">' +
+        '<h2>Which disaster next?</h2><p class="lead">Pick one. Flood, wildfire and earthquake damage are built; the others are plans, not results.</p><div class="hazrow" id="hazRow">' +
         Object.entries(HAZ).map(([k, h]) => '<button type="button" class="hazbtn' + (h.live ? ' live' : '') + '" data-haz="' + k + '" aria-pressed="' + (k === 'quake') + '">' + h.name + '</button>').join('') + '</div>' +
         '<div class="pcard wide" id="hazDetail" style="margin-top:14px">' + hazHtml('quake') + '</div>' +
         '<div class="callout2">Why we show no results for the others: a model needs labelled examples of each hazard and a check against an independent reference, as we did for floods and wildfires. We have not done that for the rest, so we claim nothing for them. The pipeline is built to take them next.</div></div>';
@@ -1068,6 +1153,7 @@
   const bodyEl = document.body;
 
   function clearLive() {
+    if (tog.quake && tog.quake.checked) { tog.quake.checked = false; applyLayers(); }
     [radB, radA, change].forEach((l) => map.removeLayer(l)); if (chgLayer) map.removeLayer(chgLayer); if (nisLayer) map.removeLayer(nisLayer);
     methods.forEach((m) => { map.removeLayer(m.roads); map.removeLayer(m.villages); });
   }
@@ -1165,7 +1251,7 @@
   async function fitSplit(id, e) {
     if (sceneId !== id) return;
     const narrow = window.innerWidth < 860;
-    map.fitBounds(e.bounds, { animate: false, paddingTopLeft: [narrow ? 8 : 24, narrow ? 170 : 92], paddingBottomRight: [narrow ? 8 : 24, narrow ? 300 : 196] });
+    map.fitBounds(e.bounds, { animate: false, paddingTopLeft: [narrow ? 8 : 24, narrow ? 170 : 92], paddingBottomRight: [narrow ? 8 : 24, narrow ? 300 : 196] }); map.setZoom(map.getZoom() - 2, { animate: false });
     fitRatio = 0.5;
     try {
       const im = await loadImg(sceneDir(id) + 'truth.png'); if (sceneId !== id) return;
@@ -1204,7 +1290,7 @@
     const go = () => showScene(fireFirst(), 'fire');
     if (stage !== 'map') { selected = 'live'; openMap(); setTimeout(go, REDUCE ? 50 : 1500); } else go();
   };
-  $('fireBtn').onclick = goFire;
+  $('fireBtn').onclick = goFire; $('fireLeg').onclick = goFire; if (!fire) $('fireLeg').style.display = 'none';
   $('ctaFire').onclick = goFire;
   if (!fire) { $('fireBtn').style.display = 'none'; $('ctaFire').style.display = 'none'; }
 
@@ -1367,7 +1453,7 @@
         ctx.save(); ctx.globalAlpha = fade;
         const rad = (live ? 8 : 6.5) * k0 * (hov || sel ? 1.3 : 1);
         if (live || sel) { const ph = (t * 0.8) % 1; ctx.strokeStyle = 'rgba(211,95,63,' + (0.75 * (1 - ph)) + ')'; ctx.lineWidth = 2 * k0; ctx.beginPath(); ctx.arc(mx, my, rad + 30 * ph * k0, 0, 6.283); ctx.stroke(); }
-        ctx.fillStyle = live ? '#D35F3F' : '#F4F8FF'; ctx.beginPath(); ctx.arc(mx, my, rad, 0, 6.283); ctx.fill();
+        ctx.fillStyle = live ? '#D35F3F' : (mk.color || '#F4F8FF'); ctx.beginPath(); ctx.arc(mx, my, rad, 0, 6.283); ctx.fill();
         ctx.lineWidth = 2.2 * k0; ctx.strokeStyle = live ? '#FFFFFF' : '#0E1728'; ctx.stroke();
         const showLabel = stage !== 'map' && (hov || (stage === 'zoomed' ? sel : (live && !st.hover)));
         if (showLabel) {
@@ -1416,6 +1502,39 @@
   const MARKERS = [{ id: 'live', lat: MOR.lat, lon: MOR.lon, label: 'Ksar El Kebir, Morocco', kind: 'live' }];
   if (world) Object.entries(world).forEach(([id, e]) => MARKERS.push({ id, lat: e.centre[0], lon: e.centre[1], label: dispName(id), kind: 'bench' }));
 
+  // more dots: the other parts of the project
+  const EXTRA = {
+    fire_T13TBF: { lat: 41.06, lon: -107.98, label: 'Wildfire scene, Wyoming, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Wyoming, USA \u00b7 2018-07-09', text: 'A burn scar scene used to test the wildfire model (tile T13TBF).', facts: '<span><b>2018</b> fire</span><span><b>T13TBF</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T13TCH: { lat: 42.89, lon: -106.84, label: 'Wildfire scene, Wyoming, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Wyoming, USA \u00b7 2020-10-06', text: 'A burn scar scene used to test the wildfire model (tile T13TCH).', facts: '<span><b>2020</b> fire</span><span><b>T13TCH</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T13TGE: { lat: 40.16, lon: -102.06, label: 'Wildfire scene, Colorado, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Colorado, USA \u00b7 2018-05-16', text: 'A burn scar scene used to test the wildfire model (tile T13TGE).', facts: '<span><b>2018</b> fire</span><span><b>T13TGE</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T14SKB: { lat: 32.96, lon: -101.67, label: 'Wildfire scene, Texas, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Texas, USA \u00b7 2019-09-25', text: 'A burn scar scene used to test the wildfire model (tile T14SKB).', facts: '<span><b>2019</b> fire</span><span><b>T14SKB</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T14SKF: { lat: 36.56, lon: -101.79, label: 'Wildfire scene, Texas, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Texas, USA \u00b7 2019-09-03', text: 'A burn scar scene used to test the wildfire model (tile T14SKF).', facts: '<span><b>2019</b> fire</span><span><b>T14SKF</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T16SCG: { lat: 37.48, lon: -88.7, label: 'Wildfire scene, Illinois, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Illinois, USA \u00b7 2019-04-21', text: 'A burn scar scene used to test the wildfire model (tile T16SCG).', facts: '<span><b>2019</b> fire</span><span><b>T16SCG</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T16TDS: { lat: 46.5, lon: -87.65, label: 'Wildfire scene, Michigan, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Michigan, USA \u00b7 2019-06-08', text: 'A burn scar scene used to test the wildfire model (tile T16TDS).', facts: '<span><b>2019</b> fire</span><span><b>T16TDS</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T17SNU: { lat: 34.79, lon: -80.45, label: 'Wildfire scene, South Carolina, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'South Carolina, USA \u00b7 2018-05-09', text: 'A burn scar scene used to test the wildfire model (tile T17SNU).', facts: '<span><b>2018</b> fire</span><span><b>T17SNU</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T13TBF: { lat: 41.06, lon: -107.98, label: 'Wildfire scene, Wyoming, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Wyoming, USA \u00b7 2018-07-09', text: 'A burn scar scene used to test the wildfire model (tile T13TBF).', facts: '<span><b>2018</b> fire</span><span><b>T13TBF</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T13TCH: { lat: 42.89, lon: -106.84, label: 'Wildfire scene, Wyoming, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Wyoming, USA \u00b7 2020-10-06', text: 'A burn scar scene used to test the wildfire model (tile T13TCH).', facts: '<span><b>2020</b> fire</span><span><b>T13TCH</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T13TGE: { lat: 40.16, lon: -102.06, label: 'Wildfire scene, Colorado, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Colorado, USA \u00b7 2018-05-16', text: 'A burn scar scene used to test the wildfire model (tile T13TGE).', facts: '<span><b>2018</b> fire</span><span><b>T13TGE</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T14SKB: { lat: 32.96, lon: -101.67, label: 'Wildfire scene, Texas, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Texas, USA \u00b7 2019-09-25', text: 'A burn scar scene used to test the wildfire model (tile T14SKB).', facts: '<span><b>2019</b> fire</span><span><b>T14SKB</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T14SKF: { lat: 36.56, lon: -101.79, label: 'Wildfire scene, Texas, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Texas, USA \u00b7 2019-09-03', text: 'A burn scar scene used to test the wildfire model (tile T14SKF).', facts: '<span><b>2019</b> fire</span><span><b>T14SKF</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T16SCG: { lat: 37.48, lon: -88.7, label: 'Wildfire scene, Illinois, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Illinois, USA \u00b7 2019-04-21', text: 'A burn scar scene used to test the wildfire model (tile T16SCG).', facts: '<span><b>2019</b> fire</span><span><b>T16SCG</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T16TDS: { lat: 46.5, lon: -87.65, label: 'Wildfire scene, Michigan, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Michigan, USA \u00b7 2019-06-08', text: 'A burn scar scene used to test the wildfire model (tile T16TDS).', facts: '<span><b>2019</b> fire</span><span><b>T16TDS</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T17SNU: { lat: 34.79, lon: -80.45, label: 'Wildfire scene, South Carolina, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'South Carolina, USA \u00b7 2018-05-09', text: 'A burn scar scene used to test the wildfire model (tile T17SNU).', facts: '<span><b>2018</b> fire</span><span><b>T17SNU</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    quake: { lat: 31.058, lon: -8.385, label: 'Al Haouz earthquake, Morocco', kind: 'extra', color: '#FF6B5B',
+      eyebrow: 'Earthquake damage \u00b7 Sentinel-1 InSAR', title: 'Al Haouz, Morocco \u00b7 8 Sep 2023',
+      text: 'Radar coherence lost across the M 6.8 earthquake, kept only on built-up land, and checked against the Copernicus damage grading.',
+      facts: '<span><b>73%</b> graded buildings found</span><span><b>7.3\u00d7</b> better than chance</span><span><b>64</b> villages</span>',
+      btn: 'Open the damage map &rarr;',
+      go: () => { selected = 'live'; openMap(); setTimeout(() => { const t = $('tQuake'); if (t && !t.checked) t.click(); }, 1300); } },
+    nisar: { lat: -24.6, lon: 33.3, label: 'NISAR test, Mozambique', kind: 'extra', color: '#7FD1AE',
+      eyebrow: 'NISAR \u00b7 L-band radar', title: 'Limpopo, Mozambique \u00b7 Jan 2026',
+      text: 'Our flood model on the new NASA-ISRO NISAR radar, scored against the Copernicus EMS flood map (EMSR857).',
+      facts: '<span><b>0.96</b> precision</span><span><b>0.35</b> recall</span><span><b>0.34</b> IoU</span>',
+      btn: 'Read the NISAR test &rarr;',
+      go: () => { if (typeof openSheet === 'function') openSheet('nisar'); } },
+  };
+  Object.entries(EXTRA).forEach(([id, x]) => MARKERS.push({ id, lat: x.lat, lon: x.lon, label: x.label, kind: x.kind, color: x.color }));
+
   // Earth screen figures
   (function fillEarthText() {
     const s = meta.summary || {};
@@ -1426,11 +1545,15 @@
   function fillCallout(id) {
     const live = id === 'live', cf = $('callout').querySelector('.cf');
     $('cloudCta').style.display = live ? '' : 'none';
+    cf.classList.toggle('hz', live); $('qkCta').style.display = $('fireCta').style.display = live ? '' : 'none';
+    const X = EXTRA[id]; if (X) { $('cEyebrow').textContent = X.eyebrow; $('cTitle').textContent = X.title; $('callout').querySelector('.cp').textContent = X.text; cf.innerHTML = X.facts; $('openMapBtn').innerHTML = X.btn; return; }
     if (live) {
       const s = meta.summary || {};
-      $('cEyebrow').textContent = liveEyebrow; $('cTitle').textContent = livePlace;
-      $('callout').querySelector('.cp').textContent = 'Live case. Sentinel-1 radar from before and after the flood, and the roads and places near the new water.';
-      cf.innerHTML = '<span><b>' + (s.flooded_area_km2 ?? 0).toFixed(1) + '</b> km&sup2;</span><span><b>' + (s.road_km_affected ?? 0).toFixed(1) + '</b> km road</span><span><b>' + (s.villages_near_flood ?? 0) + '</b> places</span>';
+      $('cEyebrow').textContent = 'Morocco \u00b7 three hazards'; $('cTitle').textContent = 'Through the clouds';
+      $('callout').querySelector('.cp').textContent = 'Radar sees the ground through cloud and night. Watch the Loukkos river spill over the fields of Ksar El Kebir, the villages hit by the 2023 Al Haouz earthquake, and the scars a wildfire leaves.';
+      cf.innerHTML = '<div><i style="background:#4FA3E0"></i><b>Flood</b><span>Ksar El Kebir, 2026</span><em>' + (s.flooded_area_km2 ?? 0).toFixed(1) + ' km&sup2; &middot; ' + (s.road_km_affected ?? 0).toFixed(1) + ' km road &middot; ' + (s.villages_near_flood ?? 0) + ' places</em></div>'
+        + '<div><i style="background:#FF6B5B"></i><b>Earthquake</b><span>Al Haouz, 2023</span><em>73% graded buildings found &middot; 64 villages</em></div>'
+        + '<div><i style="background:#FFA94D"></i><b>Wildfire</b><span>burn scar model</span><em>8 test scenes</em></div>';
       $('openMapBtn').innerHTML = 'Open the flood map &rarr;';
     } else {
       const e = world[id];
@@ -1448,7 +1571,7 @@
   }
   function openMap() {
     if (stage === 'map') return;
-    if (selected === 'live') showLive(); else showScene(selected);
+    if (selected === 'live' || EXTRA[selected]) showLive(); else showScene(selected);
     const live = earth && earthRunning;
     setStage('map');
     if (!live) { canvas.style.visibility = 'hidden'; return; }
@@ -1466,7 +1589,7 @@
     earth.fly({ lat1: -20 * D2R, lon1: earth.st.lon0, zoom: 1, b: 0, dur: REDUCE ? 0.01 : 1.4, onDone: () => earth.release() });
   }
   window.__utc = { zoom: goZoom, open: openMap, back: backToEarth };
-  $('ctaExplore').onclick = () => goZoom('live'); $('openMapBtn').onclick = openMap; $('cloudCta').onclick = () => { openMap(); setTimeout(() => setCloud(true), 900); }; $('backEarthBtn').onclick = backToEarth; $('navEarth').onclick = () => { closeSheet(); backToEarth(); };
+  $('ctaExplore').onclick = () => goZoom('live'); $('openMapBtn').onclick = () => (EXTRA[selected] ? EXTRA[selected].go() : openMap()); $('qkCta').onclick = () => EXTRA.quake.go(); $('fireCta').onclick = () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); }; $('cloudCta').onclick = () => { openMap(); setTimeout(() => setCloud(true), 900); }; $('backEarthBtn').onclick = backToEarth; $('navEarth').onclick = () => { closeSheet(); backToEarth(); };
   window.addEventListener('hashchange', () => { if (location.hash === '#map' && stage !== 'map') { selected = 'live'; openMap(); } else if (!location.hash && stage === 'map') backToEarth(); });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage === 'zoomed') backToEarth(); });
 
