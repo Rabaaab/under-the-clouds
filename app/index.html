@@ -417,6 +417,17 @@
     body.touring .chips { bottom: 300px; } body.touring .rank { display: none; } body.touring .schips { bottom: 300px; }
     body.touring[data-ts="4"] .tour { left: 12px; right: 12px; width: auto; bottom: 12px; }
   }
+  /* hero design v2 */
+  .hero { isolation: isolate; }
+  .hero::before { content: ''; position: absolute; left: 50%; top: -30px; width: min(1100px, 96vw); height: calc(100% + 70px); transform: translateX(-50%); z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, rgba(5,10,22,.78) 0%, rgba(5,10,22,.55) 45%, rgba(5,10,22,0) 72%); }
+  .hero h1, .hero p, .hero .eyeb { text-shadow: 0 2px 16px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); }
+  .hero p { color: #EAF1FA; }
+  .hero .cta > :not(#ctaExplore) { display: none !important; }
+  .hero .cta #ctaExplore { padding: 0 34px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  .efigs { display: none !important; }
+  .efoot .micro .dk { display: inline-flex; align-items: center; gap: 6px; margin: 0 7px; white-space: nowrap; }
+  .efoot .micro .dk i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #0E1728; display: inline-block; }
 </style>
 </head>
 <body data-view="live">
@@ -428,12 +439,12 @@
 <div class="ui hero earthui">
   <div class="eyeb">NASA Space Apps 2026 &middot; Dancing with the SARs</div>
   <h1>Radar sees what clouds hide.</h1>
-  <p>A global flood mapper for satellite radar. A neural network finds flooded land through cloud, checked on 11 floods in 11 countries, with a live case in Morocco. A second model maps wildfire burn scars.</p>
+  <p>A global flood mapper for satellite radar. A neural network finds flooded land through cloud, checked on 11 floods in 11 countries, with a live case in Morocco. We also map wildfire burn scars and earthquake damage.</p>
   <div class="cta"><button class="pri" id="ctaExplore">Explore Morocco 2026</button><button class="sec" id="ctaTour">60-second tour</button><button class="sec" id="ctaFire">Wildfire model</button><button class="sec" data-open="how">How it works</button></div>
 </div>
 <div class="ui efoot earthui">
   <div class="efigs"><div class="chip gl"><span class="v out" id="eArea">&ndash;</span><span class="l">floods in 11 countries, checked</span></div><div class="chip gl"><span class="v out" id="eRoad">&ndash;</span><span class="l">on 90 held-out scenes</span></div><div class="chip gl"><span class="v out" id="ePlaces">&ndash;</span><span class="l">live case, Morocco 2026</span></div></div>
-  <div class="micro" style="color:#C9D6E6;text-shadow:0 1px 6px rgba(0,0,0,.7)">Click a marker: white dots are benchmark floods, the orange one is the live case &middot; drag to turn the Earth</div>
+  <div class="micro" style="color:#C9D6E6;text-shadow:0 1px 6px rgba(0,0,0,.7)">Click a dot:<span class="dk"><i style="background:#D35F3F;border-color:#fff"></i>Morocco flood 2026</span><span class="dk"><i style="background:#F4F8FF"></i>benchmark floods</span><span class="dk"><i style="background:#FF6B5B"></i>Al Haouz earthquake</span><span class="dk"><i style="background:#7FD1AE"></i>NISAR test, Mozambique</span><span class="dk"><i style="background:#FFA94D"></i>wildfire scenes, USA</span>&middot; drag to turn the Earth</div>
 </div>
 <div class="callout gl" id="callout" role="region" aria-label="Ksar El Kebir">
   <div class="eyeb" id="cEyebrow">Flood map</div>
@@ -1260,7 +1271,7 @@
         ctx.save(); ctx.globalAlpha = fade;
         const rad = (live ? 8 : 6.5) * k0 * (hov || sel ? 1.3 : 1);
         if (live || sel) { const ph = (t * 0.8) % 1; ctx.strokeStyle = 'rgba(211,95,63,' + (0.75 * (1 - ph)) + ')'; ctx.lineWidth = 2 * k0; ctx.beginPath(); ctx.arc(mx, my, rad + 30 * ph * k0, 0, 6.283); ctx.stroke(); }
-        ctx.fillStyle = live ? '#D35F3F' : '#F4F8FF'; ctx.beginPath(); ctx.arc(mx, my, rad, 0, 6.283); ctx.fill();
+        ctx.fillStyle = live ? '#D35F3F' : (mk.color || '#F4F8FF'); ctx.beginPath(); ctx.arc(mx, my, rad, 0, 6.283); ctx.fill();
         ctx.lineWidth = 2.2 * k0; ctx.strokeStyle = live ? '#FFFFFF' : '#0E1728'; ctx.stroke();
         const showLabel = stage !== 'map' && (hov || (stage === 'zoomed' ? sel : (live && !st.hover)));
         if (showLabel) {
@@ -1309,6 +1320,31 @@
   const MARKERS = [{ id: 'live', lat: MOR.lat, lon: MOR.lon, label: 'Ksar El Kebir, Morocco', kind: 'live' }];
   if (world) Object.entries(world).forEach(([id, e]) => MARKERS.push({ id, lat: e.centre[0], lon: e.centre[1], label: dispName(id), kind: 'bench' }));
 
+  // more dots: the other parts of the project
+  const EXTRA = {
+    fire_T13TBF: { lat: 41.06, lon: -107.98, label: 'Wildfire scene, Wyoming, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Wyoming, USA \u00b7 2018-07-09', text: 'A burn scar scene used to test the wildfire model (tile T13TBF).', facts: '<span><b>2018</b> fire</span><span><b>T13TBF</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T13TCH: { lat: 42.89, lon: -106.84, label: 'Wildfire scene, Wyoming, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Wyoming, USA \u00b7 2020-10-06', text: 'A burn scar scene used to test the wildfire model (tile T13TCH).', facts: '<span><b>2020</b> fire</span><span><b>T13TCH</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T13TGE: { lat: 40.16, lon: -102.06, label: 'Wildfire scene, Colorado, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Colorado, USA \u00b7 2018-05-16', text: 'A burn scar scene used to test the wildfire model (tile T13TGE).', facts: '<span><b>2018</b> fire</span><span><b>T13TGE</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T14SKB: { lat: 32.96, lon: -101.67, label: 'Wildfire scene, Texas, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Texas, USA \u00b7 2019-09-25', text: 'A burn scar scene used to test the wildfire model (tile T14SKB).', facts: '<span><b>2019</b> fire</span><span><b>T14SKB</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T14SKF: { lat: 36.56, lon: -101.79, label: 'Wildfire scene, Texas, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Texas, USA \u00b7 2019-09-03', text: 'A burn scar scene used to test the wildfire model (tile T14SKF).', facts: '<span><b>2019</b> fire</span><span><b>T14SKF</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T16SCG: { lat: 37.48, lon: -88.7, label: 'Wildfire scene, Illinois, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Illinois, USA \u00b7 2019-04-21', text: 'A burn scar scene used to test the wildfire model (tile T16SCG).', facts: '<span><b>2019</b> fire</span><span><b>T16SCG</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T16TDS: { lat: 46.5, lon: -87.65, label: 'Wildfire scene, Michigan, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'Michigan, USA \u00b7 2019-06-08', text: 'A burn scar scene used to test the wildfire model (tile T16TDS).', facts: '<span><b>2019</b> fire</span><span><b>T16TDS</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    fire_T17SNU: { lat: 34.79, lon: -80.45, label: 'Wildfire scene, South Carolina, USA', kind: 'extra', color: '#FFA94D', eyebrow: 'Wildfire burn scar \u00b7 Sentinel-2', title: 'South Carolina, USA \u00b7 2018-05-09', text: 'A burn scar scene used to test the wildfire model (tile T17SNU).', facts: '<span><b>2018</b> fire</span><span><b>T17SNU</b> tile</span>', btn: 'Open the wildfire model &rarr;', go: () => { const b = $('ctaFire') || $('fireBtn'); if (b) b.click(); } },
+    quake: { lat: 31.058, lon: -8.385, label: 'Al Haouz earthquake, Morocco', kind: 'extra', color: '#FF6B5B',
+      eyebrow: 'Earthquake damage \u00b7 Sentinel-1 InSAR', title: 'Al Haouz, Morocco \u00b7 8 Sep 2023',
+      text: 'Radar coherence lost across the M 6.8 earthquake, kept only on built-up land, and checked against the Copernicus damage grading.',
+      facts: '<span><b>73%</b> graded buildings found</span><span><b>7.3\u00d7</b> better than chance</span><span><b>64</b> villages</span>',
+      btn: 'Open the damage map &rarr;',
+      go: () => { selected = 'live'; openMap(); setTimeout(() => { const t = $('tQuake'); if (t && !t.checked) t.click(); }, 1300); } },
+    nisar: { lat: -24.6, lon: 33.3, label: 'NISAR test, Mozambique', kind: 'extra', color: '#7FD1AE',
+      eyebrow: 'NISAR \u00b7 L-band radar', title: 'Limpopo, Mozambique \u00b7 Jan 2026',
+      text: 'Our flood model on the new NASA-ISRO NISAR radar, scored against the Copernicus EMS flood map (EMSR857).',
+      facts: '<span><b>0.96</b> precision</span><span><b>0.35</b> recall</span><span><b>0.34</b> IoU</span>',
+      btn: 'Read the NISAR test &rarr;',
+      go: () => { if (typeof openSheet === 'function') openSheet('nisar'); } },
+  };
+  Object.entries(EXTRA).forEach(([id, x]) => MARKERS.push({ id, lat: x.lat, lon: x.lon, label: x.label, kind: x.kind, color: x.color }));
+
   // Earth screen figures
   (function fillEarthText() {
     const s = meta.summary || {};
@@ -1319,6 +1355,7 @@
   function fillCallout(id) {
     const live = id === 'live', cf = $('callout').querySelector('.cf');
     $('cloudCta').style.display = live ? '' : 'none';
+    const X = EXTRA[id]; if (X) { $('cEyebrow').textContent = X.eyebrow; $('cTitle').textContent = X.title; $('callout').querySelector('.cp').textContent = X.text; cf.innerHTML = X.facts; $('openMapBtn').innerHTML = X.btn; return; }
     if (live) {
       const s = meta.summary || {};
       $('cEyebrow').textContent = liveEyebrow; $('cTitle').textContent = livePlace;
@@ -1341,7 +1378,7 @@
   }
   function openMap() {
     if (stage === 'map') return;
-    if (selected === 'live') showLive(); else showScene(selected);
+    if (selected === 'live' || EXTRA[selected]) showLive(); else showScene(selected);
     const live = earth && earthRunning;
     setStage('map');
     if (!live) { canvas.style.visibility = 'hidden'; return; }
@@ -1359,7 +1396,7 @@
     earth.fly({ lat1: -20 * D2R, lon1: earth.st.lon0, zoom: 1, b: 0, dur: REDUCE ? 0.01 : 1.4, onDone: () => earth.release() });
   }
   window.__utc = { zoom: goZoom, open: openMap, back: backToEarth };
-  $('ctaExplore').onclick = () => goZoom('live'); $('openMapBtn').onclick = openMap; $('cloudCta').onclick = () => { openMap(); setTimeout(() => setCloud(true), 900); }; $('backEarthBtn').onclick = backToEarth; $('navEarth').onclick = () => { closeSheet(); backToEarth(); };
+  $('ctaExplore').onclick = () => goZoom('live'); $('openMapBtn').onclick = () => (EXTRA[selected] ? EXTRA[selected].go() : openMap()); $('cloudCta').onclick = () => { openMap(); setTimeout(() => setCloud(true), 900); }; $('backEarthBtn').onclick = backToEarth; $('navEarth').onclick = () => { closeSheet(); backToEarth(); };
   window.addEventListener('hashchange', () => { if (location.hash === '#map' && stage !== 'map') { selected = 'live'; openMap(); } else if (!location.hash && stage === 'map') backToEarth(); });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage === 'zoomed') backToEarth(); });
 
