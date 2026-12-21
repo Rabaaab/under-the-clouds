@@ -281,6 +281,61 @@ python scripts/burnscar.py predict  --checkpoint outputs/burnscar_unet.pt --imag
 
 On Colab, use [`notebooks/train_burnscar_colab.ipynb`](notebooks/train_burnscar_colab.ipynb). Its last cell packs every result (test numbers, training curve, example maps, logs, settings) into one zip and keeps a copy and the model file on Google Drive.
 
+### Wildfire V2: a fairer test, uncertainty, severity and recovery (Aya Driouche)
+
+Full plan and status: [`docs/WILDFIRE_V2_PLAN.md`](docs/WILDFIRE_V2_PLAN.md). Code: [`src/utc/wildfire/`](src/utc/wildfire/), command line `python scripts/wildfire.py <command>`.
+
+**Leakage check.** The official test set shares ground with training. Each scene footprint was compared with every training and validation footprint: 89 of the 264 test scenes overlap one (84 by more than 1% of their area, up to 64%). The re-evaluation of the same V1 model below splits the test set into the 175 scenes that share no ground with training and the 89 that do. All 264 scenes are Sentinel-2 based (HLS S30), and every scene contains a burn, so no Landsat result and no false-alarm rate on fire-free scenes can be measured.
+
+| Test scenes (V1 model, 0.5 threshold) | U-Net IoU (95% CI) | with 4-flip TTA | NBR index IoU | locations |
+|---|---|---|---|---|
+| All 264 (official) | 0.790 (0.744–0.829) | 0.796 | 0.460 | 227 |
+| 175 sharing no ground with training | **0.832 (0.788–0.866)** | 0.837 | 0.500 | 161 |
+| 89 overlapping training | 0.678 (0.585–0.768) | 0.687 | 0.350 | 68 |
+| 70 on tiles never used in training | 0.778 (0.694–0.838) | 0.783 | 0.401 | 66 |
+
+Intervals: 2000 bootstrap resamples of whole locations (connected groups of overlapping footprints), not pixels. Results ([`experiments/burnscar_eval_v2/`](experiments/burnscar_eval_v2/), produced by `evaluate-v2` and `figures-v2`):
+- **Leakage did not inflate the headline score.** The scenes that share no ground with training score higher, not lower. The overlapping scenes are harder ones: precision 0.74 against 0.91, and burned area overestimated by 19%. This is a comparison of scenes, not a controlled experiment. The controlled test, retraining on the leak-free split (experiment M1), is prepared for Colab and not yet run.
+- **U-Net against the index**, on the 175 fair-test scenes: the U-Net is better on 164 scenes and the index on 7 (Wilcoxon signed-rank p = 1.4e-28). The difference in pooled IoU is 0.28–0.39 (95% CI). Total burned area is within 0.3% of the reference (precision 0.91, recall 0.91).
+- **Where it is weak** (all 264 test scenes):
+  - Fire size: small fires of 1–5 km² reach IoU 0.51 (58 scenes), against 0.66 for 5–20 km² and 0.87 above 20 km².
+  - Region: east of 100°W reaches 0.56 (93 scenes), against 0.84 in the west.
+  - Season: spring reaches 0.53 (71 scenes) and winter 0.42 (10 scenes), against 0.84 in summer and 0.88 in autumn.
+- **Failures:** 30 test scenes score below 0.3. All are listed in `summary.json`, and the 12 worst are drawn in `fig_failures.png`. Seen in the images:
+  - In several, the scar is hardly visible in the post-fire image: green vegetation in winter or spring, a wetland in the Everglades, farm fields.
+  - In others, the U-Net marks a different burn in the same picture, which the reference does not label. This is the case for the 0.00 fire T17SNU 2018-05-09, where the U-Net finds 9.3 km² away from the 2.9 km² reference.
+- **Uncertainty is informative.** Uncertainty comes from test-time augmentation (4 flips and rotations) and the entropy of the mean probability. Confidence bands were fitted on the validation scenes and then checked on the test scenes:
+
+  | Band | Share of test pixels | Wrong (test) | Wrong (validation) |
+  |---|---|---|---|
+  | High | 92.1% | 0.5% | 0.6% |
+  | Medium | 5.5% | 13.9% | 14.5% |
+  | Low | 2.4% | 36.8% | 37.8% |
+
+  Ranking pixels by uncertainty separates right from wrong pixels with AUROC 0.95. Calibration error (ECE) is 0.010 for one pass and 0.008 with TTA.
+
+**Prepared, not yet run (needs a Colab GPU and a free NASA Earthdata token):**
+- Leak-free retraining (M1), indices, focal loss and strong augmentation (M2–M3).
+- U-Net++ and DeepLabV3+ (M4), 3 seeds each: [`notebooks/wildfire_v2_experiments_colab.ipynb`](notebooks/wildfire_v2_experiments_colab.ipynb).
+- Pre + post multi-temporal models and a Siamese U-Net (M5), plus 4-class severity trained on MTBS severity (S1): [`notebooks/wildfire_v2_temporal_severity_colab.ipynb`](notebooks/wildfire_v2_temporal_severity_colab.ipynb).
+
+Data prepared for these:
+- Leak-free location-group splits (train 526, valid 119, test 159; no shared ground between them).
+- Pre-fire and +1/+2/+3-year HLS v2.0 dates, found for 801/803/804/803 of the 804 scenes.
+- MTBS severity labels for 793 of the 804 scenes.
+
+MTBS severity is itself thresholded dNBR, so a severity model trained on it learns to reproduce MTBS, not ecological damage. No V2 model result is claimed until these runs are done.
+
+**In the web map (fire mode):**
+- The Before/after, Severity (MTBS reference), Confidence and NDVI buttons each come with their own legend.
+- "Details, recovery & report" opens a report for each fire:
+  - areas and scores, plus a note on whether the scene shares ground with training;
+  - confidence shares and MTBS severity areas;
+  - NBR and NDVI curves from Sentinel-2 L2A over the burn and over an unburned ring 90 m–1 km around it, one year before and up to 3 years after the fire;
+  - a print or save-as-PDF button.
+- The Wildfire page has a "fairer test" dashboard with the tables and figures above.
+- Made by `python scripts/wildfire.py web-v2 --root <hls_burn_scars data>`. The recovery images are for display and indicators only, not for training or scoring.
+
 ## Limitations (stated up front)
 
 - Training labels come from **C-band** (Sentinel-1) data, while NISAR is **L-band**. Open water is dark in both, but **flooded vegetation** is bright in L-band HV (double-bounce), so the model misses it. Tested on a real NISAR scene (Mozambique, Limpopo Jan 2026): precision 0.96 but recall only ~0.33. Full solution requires retraining on L-band labels. See [`experiments/`](experiments/README.md).
@@ -377,7 +432,7 @@ We trained a U-Net with a ResNet-34 encoder (starting from ImageNet weights) on 
 
 ### What has and has not been verified
 
-- **Verified (35 flood unit tests pass, plus 7 for the burn-scar model):** preprocessing, threshold baselines, metrics, change logic, clean-up, the U-Net forward pass and loss, training, sliding-window prediction, the roads/villages impact layer, GeoTIFF reading, the web export, and the Sen1Floods11 chip and evaluation code.
+- **Verified (89 unit tests pass: 35 flood, 7 for the burn-scar model, 47 for wildfire V2):** preprocessing, threshold baselines, metrics, change logic, clean-up, the U-Net forward pass and loss, training, sliding-window prediction, the roads/villages impact layer, GeoTIFF reading, the web export, and the Sen1Floods11 chip and evaluation code.
 - **Verified against the real dataset (small sample only):** the Sen1Floods11 file layout, units and label values were checked against the official repo and a few real chips. The downloader, chip preparation, a 2-epoch CPU training run and the evaluation script ran end to end on 3 real scenes per split. The numbers from that run are meaningless (tiny data, 2 epochs).
 - **Verified:** the OpenStreetMap download worked on two areas (near Merzouga, and the Ksar El Kebir area for the Moroccan event).
 - **Verified:** the full training run on a Colab GPU, the benchmark and Bolivia scoring, and an end-to-end run on a real Sentinel-1 pair for the Moroccan flood. The web map shows that real result.

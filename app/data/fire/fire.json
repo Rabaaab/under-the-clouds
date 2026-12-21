@@ -85,7 +85,152 @@
     "iou": 0.8825911437177388
    },
    "burned_km2_reference": 69.2,
-   "burned_km2_model": 67.3
+   "burned_km2_model": 67.3,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.9038,
+     "medium": 0.0731,
+     "low": 0.023
+    },
+    "share_of_predicted_burn": {
+     "high": 0.7802,
+     "medium": 0.1757,
+     "low": 0.0441
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 56.54,
+     "moderate": 4.99,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.9478,
+    "group": 127
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T13TBF.2018190.v1.4",
+   "timeline": [
+    {
+     "date": "2017-06-14",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20170614T175911_R041_T13TBF_20210209T225821",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 0.981,
+     "image": "tl_2017-06-14.jpg",
+     "burn": {
+      "ndvi": 0.3631775975227356,
+      "evi": 0.22800612449645996,
+      "nbr": 0.04805618152022362,
+      "pixels": 75419
+     },
+     "control": {
+      "ndvi": 0.36371633410453796,
+      "evi": 0.23011136054992676,
+      "nbr": 0.046666596084833145,
+      "pixels": 45097
+     }
+    },
+    {
+     "date": "2018-07-24",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20180724T175909_R041_T13TBF_20201011T194000",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2018-07-24.jpg",
+     "burn": {
+      "ndvi": 0.17872631549835205,
+      "evi": 0.09822069108486176,
+      "nbr": -0.34416818618774414,
+      "pixels": 76875
+     },
+     "control": {
+      "ndvi": 0.20732751488685608,
+      "evi": 0.127374529838562,
+      "nbr": -0.14026427268981934,
+      "pixels": 45364
+     }
+    },
+    {
+     "date": "2019-08-18",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20190818T175919_R041_T13TBF_20201005T020359",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2019-08-18.jpg",
+     "burn": {
+      "ndvi": 0.2821040153503418,
+      "evi": 0.184683695435524,
+      "nbr": -0.09189709275960922,
+      "pixels": 76875
+     },
+     "control": {
+      "ndvi": 0.3013527989387512,
+      "evi": 0.1807166337966919,
+      "nbr": -0.05871739611029625,
+      "pixels": 45363
+     }
+    },
+    {
+     "date": "2020-07-08",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20200708T175921_R041_T13TBF_20200912T111107",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-07-08.jpg",
+     "burn": {
+      "ndvi": 0.2900457978248596,
+      "evi": 0.19442111253738403,
+      "nbr": -0.03161090239882469,
+      "pixels": 76877
+     },
+     "control": {
+      "ndvi": 0.2915407121181488,
+      "evi": 0.18306200206279755,
+      "nbr": -0.04229425638914108,
+      "pixels": 45362
+     }
+    },
+    {
+     "date": "2021-08-12",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20210812T175911_R041_T13TBF_20210813T045705",
+     "processing_baseline": "03.00",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2021-08-12.jpg",
+     "burn": {
+      "ndvi": 0.20530034601688385,
+      "evi": 0.13078457117080688,
+      "nbr": -0.1634255349636078,
+      "pixels": 76876
+     },
+     "control": {
+      "ndvi": 0.21491315960884094,
+      "evi": 0.13262422382831573,
+      "nbr": -0.14645613729953766,
+      "pixels": 45363
+     }
+    }
+   ]
   },
   "T16TDS_2019-06-08": {
    "tile": "T16TDS",
@@ -117,7 +262,152 @@
     "iou": 0.3331983805668016
    },
    "burned_km2_reference": 2.2,
-   "burned_km2_model": 2.6
+   "burned_km2_model": 2.6,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.9599,
+     "medium": 0.0381,
+     "low": 0.002
+    },
+    "share_of_predicted_burn": {
+     "high": 0.7528,
+     "medium": 0.1714,
+     "low": 0.0757
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 2.16,
+     "moderate": 0.0,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.8466,
+    "group": 209
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T16TDS.2019159.v1.4",
+   "timeline": [
+    {
+     "date": "2018-06-13",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20180613T164839_R026_T16TDS_20201027T001711",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2018-06-13.jpg",
+     "burn": {
+      "ndvi": 0.7070797681808472,
+      "evi": 0.48055341839790344,
+      "nbr": 0.41399091482162476,
+      "pixels": 2465
+     },
+     "control": {
+      "ndvi": 0.8627811670303345,
+      "evi": 0.5535048842430115,
+      "nbr": 0.6398673057556152,
+      "pixels": 8431
+     }
+    },
+    {
+     "date": "2019-06-08",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20190608T164849_R026_T16TDS_20201005T234914",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2019-06-08.jpg",
+     "burn": {
+      "ndvi": 0.48983702063560486,
+      "evi": 0.21783873438835144,
+      "nbr": -0.11468280851840973,
+      "pixels": 2465
+     },
+     "control": {
+      "ndvi": 0.8075088858604431,
+      "evi": 0.5030919313430786,
+      "nbr": 0.5650716423988342,
+      "pixels": 8433
+     }
+    },
+    {
+     "date": "2020-06-02",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20200602T164849_R026_T16TDS_20200825T222401",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-06-02.jpg",
+     "burn": {
+      "ndvi": 0.5166459679603577,
+      "evi": 0.32207491993904114,
+      "nbr": 0.1701800525188446,
+      "pixels": 2465
+     },
+     "control": {
+      "ndvi": 0.7835870385169983,
+      "evi": 0.47609153389930725,
+      "nbr": 0.5405331254005432,
+      "pixels": 8425
+     }
+    },
+    {
+     "date": "2021-05-18",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20210518T164839_R026_T16TDS_20210521T001252",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2021-05-18.jpg",
+     "burn": {
+      "ndvi": 0.38758864998817444,
+      "evi": 0.21900899708271027,
+      "nbr": 0.02743535302579403,
+      "pixels": 2465
+     },
+     "control": {
+      "ndvi": 0.6343479752540588,
+      "evi": 0.31988370418548584,
+      "nbr": 0.3250378370285034,
+      "pixels": 8341
+     }
+    },
+    {
+     "date": "2022-07-02",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20220702T164849_R026_T16TDS_20240702T132031",
+     "processing_baseline": "05.10",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2022-07-02.jpg",
+     "burn": {
+      "ndvi": 0.7787075042724609,
+      "evi": 0.56984943151474,
+      "nbr": 0.5006424784660339,
+      "pixels": 2465
+     },
+     "control": {
+      "ndvi": 0.8626806139945984,
+      "evi": 0.5874742269515991,
+      "nbr": 0.6544005274772644,
+      "pixels": 8436
+     }
+    }
+   ]
   },
   "T17SNU_2018-05-09": {
    "tile": "T17SNU",
@@ -149,7 +439,152 @@
     "iou": 0.0
    },
    "burned_km2_reference": 2.9,
-   "burned_km2_model": 9.3
+   "burned_km2_model": 9.3,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.9456,
+     "medium": 0.0419,
+     "low": 0.0126
+    },
+    "share_of_predicted_burn": {
+     "high": 0.1165,
+     "medium": 0.7147,
+     "low": 0.1689
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 6.46,
+     "moderate": 0.29,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.0,
+    "group": 223
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T17SNU.2018129.v1.4",
+   "timeline": [
+    {
+     "date": "2017-06-18",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20170618T155901_R097_T17SNU_20210209T235749",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 0.992,
+     "image": "tl_2017-06-18.jpg",
+     "burn": {
+      "ndvi": 0.6719486713409424,
+      "evi": 0.4669055640697479,
+      "nbr": 0.3593809902667999,
+      "pixels": 3194
+     },
+     "control": {
+      "ndvi": 0.664490282535553,
+      "evi": 0.4747428297996521,
+      "nbr": 0.39224323630332947,
+      "pixels": 8442
+     }
+    },
+    {
+     "date": "2018-05-09",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20180509T155859_R097_T17SNU_20201012T075532",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2018-05-09.jpg",
+     "burn": {
+      "ndvi": 0.5616863369941711,
+      "evi": 0.36410027742385864,
+      "nbr": 0.21421845257282257,
+      "pixels": 3219
+     },
+     "control": {
+      "ndvi": 0.6594427227973938,
+      "evi": 0.45235419273376465,
+      "nbr": 0.38954398036003113,
+      "pixels": 8606
+     }
+    },
+    {
+     "date": "2019-04-04",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20190404T155829_R097_T17SNU_20201006T221607",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2019-04-04.jpg",
+     "burn": {
+      "ndvi": 0.4872267246246338,
+      "evi": 0.28873729705810547,
+      "nbr": 0.1639392226934433,
+      "pixels": 3219
+     },
+     "control": {
+      "ndvi": 0.5425883531570435,
+      "evi": 0.3126116394996643,
+      "nbr": 0.24165914952754974,
+      "pixels": 8603
+     }
+    },
+    {
+     "date": "2020-04-03",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20200403T155901_R097_T17SNU_20200924T200509",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-04-03.jpg",
+     "burn": {
+      "ndvi": 0.5212841033935547,
+      "evi": 0.2936464846134186,
+      "nbr": 0.19835735857486725,
+      "pixels": 3219
+     },
+     "control": {
+      "ndvi": 0.5482788681983948,
+      "evi": 0.3000965416431427,
+      "nbr": 0.23008809983730316,
+      "pixels": 8606
+     }
+    },
+    {
+     "date": "2021-05-13",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20210513T155819_R097_T17SNU_20210515T223324",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 0.912,
+     "image": "tl_2021-05-13.jpg",
+     "burn": {
+      "ndvi": 0.633843719959259,
+      "evi": 0.4159539043903351,
+      "nbr": 0.3707529902458191,
+      "pixels": 2935
+     },
+     "control": {
+      "ndvi": 0.659267246723175,
+      "evi": 0.44753625988960266,
+      "nbr": 0.4038340747356415,
+      "pixels": 8393
+     }
+    }
+   ]
   },
   "T14SKF_2019-09-03": {
    "tile": "T14SKF",
@@ -181,7 +616,152 @@
     "iou": 0.478460399703923
    },
    "burned_km2_reference": 4.8,
-   "burned_km2_model": 10.3
+   "burned_km2_model": 10.3,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.9415,
+     "medium": 0.025,
+     "low": 0.0335
+    },
+    "share_of_predicted_burn": {
+     "high": 0.2352,
+     "medium": 0.2409,
+     "low": 0.5238
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 4.59,
+     "moderate": 0.0,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.4769,
+    "group": 154
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T14SKF.2019246.v1.4",
+   "timeline": [
+    {
+     "date": "2018-10-03",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20181003T173139_R055_T14SKF_20201009T075037",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2018-10-03.jpg",
+     "burn": {
+      "ndvi": 0.307441383600235,
+      "evi": 0.17089885473251343,
+      "nbr": -0.059605907648801804,
+      "pixels": 5345
+     },
+     "control": {
+      "ndvi": 0.3301372528076172,
+      "evi": 0.1854846179485321,
+      "nbr": -0.033414267003536224,
+      "pixels": 12242
+     }
+    },
+    {
+     "date": "2019-09-18",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20190918T172959_R055_T14SKF_20201004T144443",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2019-09-18.jpg",
+     "burn": {
+      "ndvi": 0.24290478229522705,
+      "evi": 0.15115287899971008,
+      "nbr": -0.1828020066022873,
+      "pixels": 5345
+     },
+     "control": {
+      "ndvi": 0.31332650780677795,
+      "evi": 0.19030241668224335,
+      "nbr": -0.013766421005129814,
+      "pixels": 12241
+     }
+    },
+    {
+     "date": "2020-09-22",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20200922T172929_R055_T14SKF_20200926T063607",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-09-22.jpg",
+     "burn": {
+      "ndvi": 0.29648393392562866,
+      "evi": 0.2161877304315567,
+      "nbr": -0.06716231256723404,
+      "pixels": 5345
+     },
+     "control": {
+      "ndvi": 0.3111640214920044,
+      "evi": 0.2093612104654312,
+      "nbr": -0.05982223153114319,
+      "pixels": 12242
+     }
+    },
+    {
+     "date": "2021-08-08",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20210808T172859_R055_T14SKF_20210809T041442",
+     "processing_baseline": "03.00",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2021-08-08.jpg",
+     "burn": {
+      "ndvi": 0.2936721742153168,
+      "evi": 0.2322847992181778,
+      "nbr": -0.013622647151350975,
+      "pixels": 5345
+     },
+     "control": {
+      "ndvi": 0.3192417621612549,
+      "evi": 0.24870267510414124,
+      "nbr": 0.02856246381998062,
+      "pixels": 12242
+     }
+    },
+    {
+     "date": "2022-09-07",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20220907T172911_R055_T14SKF_20240726T070243",
+     "processing_baseline": "05.10",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2022-09-07.jpg",
+     "burn": {
+      "ndvi": 0.20382873713970184,
+      "evi": 0.1452641487121582,
+      "nbr": -0.1263420581817627,
+      "pixels": 5345
+     },
+     "control": {
+      "ndvi": 0.2437950223684311,
+      "evi": 0.16422449052333832,
+      "nbr": -0.11661998927593231,
+      "pixels": 12243
+     }
+    }
+   ]
   },
   "T13TCH_2020-10-06": {
    "tile": "T13TCH",
@@ -213,7 +793,152 @@
     "iou": 0.4118655538010377
    },
    "burned_km2_reference": 9.0,
-   "burned_km2_model": 9.6
+   "burned_km2_model": 9.6,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.9801,
+     "medium": 0.0115,
+     "low": 0.0084
+    },
+    "share_of_predicted_burn": {
+     "high": 0.7279,
+     "medium": 0.1609,
+     "low": 0.1111
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 8.6,
+     "moderate": 0.0,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.8263,
+    "group": 128
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T13TCH.2020280.v1.4",
+   "timeline": [
+    {
+     "date": "2019-09-02",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20190902T175911_R041_T13TCH_20201004T082347",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2019-09-02.jpg",
+     "burn": {
+      "ndvi": 0.18570753931999207,
+      "evi": 0.11143101751804352,
+      "nbr": -0.13646134734153748,
+      "pixels": 10018
+     },
+     "control": {
+      "ndvi": 0.20450860261917114,
+      "evi": 0.12401006370782852,
+      "nbr": -0.10918456315994263,
+      "pixels": 22020
+     }
+    },
+    {
+     "date": "2020-10-01",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20201001T180059_R041_T13TCH_20201004T064647",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-10-01.jpg",
+     "burn": {
+      "ndvi": 0.17007891833782196,
+      "evi": 0.10101272910833359,
+      "nbr": -0.23942723870277405,
+      "pixels": 10018
+     },
+     "control": {
+      "ndvi": 0.19198855757713318,
+      "evi": 0.12404685467481613,
+      "nbr": -0.08147785812616348,
+      "pixels": 22022
+     }
+    },
+    {
+     "date": "2021-08-27",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20210827T175909_R041_T13TCH_20210828T051736",
+     "processing_baseline": "03.00",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2021-08-27.jpg",
+     "burn": {
+      "ndvi": 0.1958441585302353,
+      "evi": 0.15298329293727875,
+      "nbr": -0.12347253412008286,
+      "pixels": 10018
+     },
+     "control": {
+      "ndvi": 0.20718665421009064,
+      "evi": 0.14958283305168152,
+      "nbr": -0.1348162740468979,
+      "pixels": 22020
+     }
+    },
+    {
+     "date": "2022-09-11",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20220911T175919_R041_T13TCH_20220912T230436",
+     "processing_baseline": "04.00",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2022-09-11.jpg",
+     "burn": {
+      "ndvi": 0.19336992502212524,
+      "evi": 0.12777188420295715,
+      "nbr": -0.09482225030660629,
+      "pixels": 10018
+     },
+     "control": {
+      "ndvi": 0.21149660646915436,
+      "evi": 0.13511191308498383,
+      "nbr": -0.08851248770952225,
+      "pixels": 22022
+     }
+    },
+    {
+     "date": "2023-09-26",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20230926T180019_R041_T13TCH_20230927T011506",
+     "processing_baseline": "05.09",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2023-09-26.jpg",
+     "burn": {
+      "ndvi": 0.20343425869941711,
+      "evi": 0.11254694312810898,
+      "nbr": -0.17744180560112,
+      "pixels": 10018
+     },
+     "control": {
+      "ndvi": 0.2211715430021286,
+      "evi": 0.12413287162780762,
+      "nbr": -0.15076924860477448,
+      "pixels": 22022
+     }
+    }
+   ]
   },
   "T14SKB_2019-09-25": {
    "tile": "T14SKB",
@@ -245,7 +970,152 @@
     "iou": 0.3111732762876419
    },
    "burned_km2_reference": 7.9,
-   "burned_km2_model": 7.5
+   "burned_km2_model": 7.5,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.9532,
+     "medium": 0.0304,
+     "low": 0.0165
+    },
+    "share_of_predicted_burn": {
+     "high": 0.2964,
+     "medium": 0.5329,
+     "low": 0.1707
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 7.71,
+     "moderate": 0.0,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.8621,
+    "group": 151
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T14SKB.2019268.v1.4",
+   "timeline": [
+    {
+     "date": "2018-09-25",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20180925T172041_R012_T14SKB_20201030T214644",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2018-09-25.jpg",
+     "burn": {
+      "ndvi": 0.30148226022720337,
+      "evi": 0.1639941781759262,
+      "nbr": -0.12086144834756851,
+      "pixels": 8736
+     },
+     "control": {
+      "ndvi": 0.3048229515552521,
+      "evi": 0.17122678458690643,
+      "nbr": -0.09516645222902298,
+      "pixels": 14044
+     }
+    },
+    {
+     "date": "2019-10-05",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20191005T172159_R012_T14SKB_20201003T230246",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 0.999,
+     "image": "tl_2019-10-05.jpg",
+     "burn": {
+      "ndvi": 0.24844133853912354,
+      "evi": 0.14799189567565918,
+      "nbr": -0.1753035932779312,
+      "pixels": 8728
+     },
+     "control": {
+      "ndvi": 0.3853098154067993,
+      "evi": 0.20445458590984344,
+      "nbr": -0.04638572409749031,
+      "pixels": 14044
+     }
+    },
+    {
+     "date": "2020-09-24",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20200924T172051_R012_T14SKB_20200926T122815",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-09-24.jpg",
+     "burn": {
+      "ndvi": 0.20745067298412323,
+      "evi": 0.12934544682502747,
+      "nbr": -0.13096338510513306,
+      "pixels": 8736
+     },
+     "control": {
+      "ndvi": 0.25310248136520386,
+      "evi": 0.1496845930814743,
+      "nbr": -0.10092412680387497,
+      "pixels": 14044
+     }
+    },
+    {
+     "date": "2021-08-25",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20210825T171849_R012_T14SKB_20210826T065155",
+     "processing_baseline": "03.00",
+     "burn_clear_fraction": 0.999,
+     "image": "tl_2021-08-25.jpg",
+     "burn": {
+      "ndvi": 0.3831599950790405,
+      "evi": 0.26359766721725464,
+      "nbr": 0.08278340846300125,
+      "pixels": 8726
+     },
+     "control": {
+      "ndvi": 0.4175024628639221,
+      "evi": 0.27512478828430176,
+      "nbr": 0.10466451197862625,
+      "pixels": 14044
+     }
+    },
+    {
+     "date": "2022-09-24",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20220924T172051_R012_T14SKB_20220925T080515",
+     "processing_baseline": "04.00",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2022-09-24.jpg",
+     "burn": {
+      "ndvi": 0.35296911001205444,
+      "evi": 0.2425832450389862,
+      "nbr": 0.06444479525089264,
+      "pixels": 8736
+     },
+     "control": {
+      "ndvi": 0.35735413432121277,
+      "evi": 0.23673532903194427,
+      "nbr": 0.05567803233861923,
+      "pixels": 14044
+     }
+    }
+   ]
   },
   "T13TGE_2018-05-16": {
    "tile": "T13TGE",
@@ -277,7 +1147,152 @@
     "iou": 0.002015939990623535
    },
    "burned_km2_reference": 7.6,
-   "burned_km2_model": 6.8
+   "burned_km2_model": 6.8,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.8407,
+     "medium": 0.1013,
+     "low": 0.058
+    },
+    "share_of_predicted_burn": {
+     "high": 0.0013,
+     "medium": 0.3922,
+     "low": 0.6065
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 6.89,
+     "moderate": 0.0,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.4112,
+    "group": 140
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T13TGE.2018136.v1.4",
+   "timeline": [
+    {
+     "date": "2017-05-06",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20170506T172901_R055_T13TGE_20210209T133346",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2017-05-06.jpg",
+     "burn": {
+      "ndvi": 0.278192400932312,
+      "evi": 0.19392256438732147,
+      "nbr": -0.05328095331788063,
+      "pixels": 8390
+     },
+     "control": {
+      "ndvi": 0.35867610573768616,
+      "evi": 0.29188647866249084,
+      "nbr": 0.044896069914102554,
+      "pixels": 15439
+     }
+    },
+    {
+     "date": "2018-05-16",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20180516T172859_R055_T13TGE_20201012T104353",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2018-05-16.jpg",
+     "burn": {
+      "ndvi": 0.3293944001197815,
+      "evi": 0.2517886757850647,
+      "nbr": -0.08566049486398697,
+      "pixels": 8390
+     },
+     "control": {
+      "ndvi": 0.29488226771354675,
+      "evi": 0.21368727087974548,
+      "nbr": -0.08295799791812897,
+      "pixels": 15439
+     }
+    },
+    {
+     "date": "2019-06-10",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20190610T172909_R055_T13TGE_20201006T003911",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2019-06-10.jpg",
+     "burn": {
+      "ndvi": 0.396861732006073,
+      "evi": 0.272813618183136,
+      "nbr": 0.027993645519018173,
+      "pixels": 8390
+     },
+     "control": {
+      "ndvi": 0.38055476546287537,
+      "evi": 0.2811497449874878,
+      "nbr": 0.020657634362578392,
+      "pixels": 15439
+     }
+    },
+    {
+     "date": "2020-06-04",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20200604T172859_R055_T13TGE_20200826T043133",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-06-04.jpg",
+     "burn": {
+      "ndvi": 0.37428250908851624,
+      "evi": 0.26207733154296875,
+      "nbr": 0.024210572242736816,
+      "pixels": 8390
+     },
+     "control": {
+      "ndvi": 0.4216897785663605,
+      "evi": 0.33415326476097107,
+      "nbr": 0.09730733186006546,
+      "pixels": 15439
+     }
+    },
+    {
+     "date": "2021-04-30",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20210430T172859_R055_T13TGE_20210501T052036",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2021-04-30.jpg",
+     "burn": {
+      "ndvi": 0.212074875831604,
+      "evi": 0.15482042729854584,
+      "nbr": -0.10879727452993393,
+      "pixels": 8390
+     },
+     "control": {
+      "ndvi": 0.3279794156551361,
+      "evi": 0.28446727991104126,
+      "nbr": 0.043765801936388016,
+      "pixels": 15439
+     }
+    }
+   ]
   },
   "T16SCG_2019-04-21": {
    "tile": "T16SCG",
@@ -309,7 +1324,164 @@
     "iou": 0.0
    },
    "burned_km2_reference": 2.9,
-   "burned_km2_model": 3.6
+   "burned_km2_model": 3.6,
+   "uncertainty": {
+    "method": "test-time augmentation (4 flips/rotations), entropy of the mean probability",
+    "cutoffs_bits": {
+     "high_below_bits": 0.18,
+     "medium_below_bits": 0.7
+    },
+    "share_of_scene": {
+     "high": 0.9804,
+     "medium": 0.0114,
+     "low": 0.0082
+    },
+    "share_of_predicted_burn": {
+     "high": 0.2985,
+     "medium": 0.3852,
+     "low": 0.3163
+    },
+    "validation_error_rate": {
+     "high": 0.006,
+     "medium": 0.1449,
+     "low": 0.3783
+    }
+   },
+   "severity_reference": {
+    "source": "MTBS thematic burn severity, ver. 9.0 (USGS/USFS)",
+    "km2": {
+     "low": 2.29,
+     "moderate": 0.0,
+     "high": 0.0
+    },
+    "note": "reference map, not a model output"
+   },
+   "eval_v2": {
+    "leak_free": true,
+    "train_overlap": 0.0,
+    "tta_iou": 0.8237,
+    "group": 197
+   },
+   "scene_file": "subsetted_512x512_HLS.S30.T16SCG.2019111.v1.4",
+   "timeline": [
+    {
+     "date": "2018-05-08",
+     "years_after": -1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20180508T162859_R083_T16SCG_20201026T090949",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2018-05-08.jpg",
+     "burn": {
+      "ndvi": 0.7499101758003235,
+      "evi": 0.5503618121147156,
+      "nbr": 0.47654035687446594,
+      "pixels": 3219
+     },
+     "control": {
+      "ndvi": 0.7642648220062256,
+      "evi": 0.5791500806808472,
+      "nbr": 0.5159743428230286,
+      "pixels": 9438
+     }
+    },
+    {
+     "date": "2019-04-21",
+     "years_after": 0,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20190421T163901_R126_T16SCG_20201105T134158",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2019-04-21.jpg",
+     "burn": {
+      "ndvi": 0.5646671652793884,
+      "evi": 0.2633207142353058,
+      "nbr": 0.1630924493074417,
+      "pixels": 3218
+     },
+     "control": {
+      "ndvi": 0.6591277718544006,
+      "evi": 0.3743085563182831,
+      "nbr": 0.3743417263031006,
+      "pixels": 9436
+     }
+    },
+    {
+     "date": "2020-04-10",
+     "years_after": 1,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20200410T163839_R126_T16SCG_20200925T204230",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2020-04-10.jpg",
+     "burn": {
+      "ndvi": 0.5256901383399963,
+      "evi": 0.27683204412460327,
+      "nbr": 0.1809646338224411,
+      "pixels": 3218
+     },
+     "control": {
+      "ndvi": 0.6128917932510376,
+      "evi": 0.33883070945739746,
+      "nbr": 0.2879595160484314,
+      "pixels": 9439
+     }
+    },
+    {
+     "date": "2021-04-12",
+     "years_after": 2,
+     "source": "Sentinel-2 L2A",
+     "item": "S2B_MSIL2A_20210412T162829_R083_T16SCG_20210413T110627",
+     "processing_baseline": "02.12",
+     "burn_clear_fraction": 1.0,
+     "image": "tl_2021-04-12.jpg",
+     "burn": {
+      "ndvi": 0.5356608629226685,
+      "evi": 0.32801756262779236,
+      "nbr": 0.2073533833026886,
+      "pixels": 3218
+     },
+     "control": {
+      "ndvi": 0.5849077701568604,
+      "evi": 0.3735322654247284,
+      "nbr": 0.2882755696773529,
+      "pixels": 9436
+     }
+    },
+    {
+     "date": "2022-03-13",
+     "years_after": 3,
+     "source": "Sentinel-2 L2A",
+     "item": "S2A_MSIL2A_20220313T163051_R083_T16SCG_20240522T042726",
+     "processing_baseline": "05.10",
+     "burn_clear_fraction": 0.999,
+     "image": "tl_2022-03-13.jpg",
+     "burn": {
+      "ndvi": 0.44879525899887085,
+      "evi": 0.23094408214092255,
+      "nbr": 0.10326364636421204,
+      "pixels": 3216
+     },
+     "control": {
+      "ndvi": 0.47775906324386597,
+      "evi": 0.2516871690750122,
+      "nbr": 0.15483324229717255,
+      "pixels": 9455
+     }
+    }
+   ]
   }
+ },
+ "v2": {
+  "layers": [
+   "unc",
+   "sev",
+   "ndvi",
+   "timeline"
+  ],
+  "timeline_source": "Sentinel-2 L2A (ESA Copernicus) via Microsoft Planetary Computer; display and change indicators only, not used for training or scoring",
+  "severity_source": "MTBS thematic burn severity mosaics ver. 9.0 (USGS/USFS), reference only",
+  "uncertainty_rule": "high: bins wrong <= 5% on validation; low: bins wrong > 30%",
+  "eval_dir": "experiments/burnscar_eval_v2"
  }
 }
