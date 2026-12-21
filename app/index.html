@@ -648,11 +648,7 @@
   const cover = () => { map.invalidateSize(); const vb = L.latLngBounds(viewBounds), z = map.getBoundsZoom(vb, true); map.setMinZoom(2); map.setMaxBounds(null); if (!map._covered) { map.setView(vb.getCenter(), z, { animate: false }); map._covered = true; } updateClip(); };
   map.setView(centre, 11);
   ['beforePane', 'afterPane', 'changePane', 'vectorPane'].forEach((n, i) => { map.createPane(n).style.zIndex = 410 + i * 10; });
-<<<<<<< HEAD
-  [['sRadar', 412], ['sPre', 414], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['sSev', 444], ['sNdvi', 443], ['sUnc', 447], ['chgPane', 425], ['nisPane', 426], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
-=======
-  [['sRadar', 412], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['chgPane', 425], ['nisPane', 426], ['quakePane', 427], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
->>>>>>> origin/main
+  [['sRadar', 412], ['sPre', 414], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['sSev', 444], ['sNdvi', 443], ['sUnc', 447], ['chgPane', 425], ['nisPane', 426], ['quakePane', 427], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
 
   // ---------- radar colouring: grey radar to a blue, teal and cream ramp (same ramp for both dates) ----------
   const STOPS = [[0, [16, 30, 56]], [0.40, [54, 92, 126]], [0.75, [156, 182, 172]], [1, [240, 236, 216]]];
