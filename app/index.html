@@ -351,6 +351,24 @@
   .bmseg button[aria-checked=true], .sseg button[aria-checked=true] { background: var(--blue); color: var(--text); }
   .sidescene { right: 44px; top: 104px; width: 270px; border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
   .sidescene:has(#ssNbr:not([hidden])) { width: 316px; }   /* wildfire mode has a fifth layer button (NBR) */
+  /* wildfire V2: analysis layers, their legend and the details button */
+  .sseg button:disabled { opacity: .35; cursor: not-allowed; }
+  .fleg { display: flex; flex-direction: column; gap: 6px; font: 500 13px var(--sans); color: #E3EBF5; }
+  .fleg .sw { display: flex; align-items: center; gap: 10px; } .fleg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .fleg .grad { height: 8px; border-radius: 4px; background: linear-gradient(to right, #8C5A2B, #2EA057); }
+  .fleg .gl2 { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .fleg small { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+  .fmore { align-self: flex-start; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #E3EBF5; font: 600 12px var(--sans); cursor: pointer; }
+  .fmore:hover { background: rgba(255,255,255,.12); }
+  .tlcharts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; } .tlcharts svg { width: 100%; display: block; }
+  @media (max-width: 900px) { .tlcharts { grid-template-columns: 1fr; } }
+  .tlthumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+  .tlthumbs figure { margin: 0; } .tlthumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; background: #0b1424; }
+  .tlthumbs figcaption { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+  .evtable { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .evtable th, .evtable td { padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+  .evtable th { color: var(--muted); font-weight: 600; } .evtable td.n { font-variant-numeric: tabular-nums; }
+  .figw { width: 100%; border-radius: 12px; background: #fff; margin-top: 12px; display: block; }
   .leg2 { display: flex; flex-direction: column; gap: 6px; font: 500 13px var(--sans); color: #E3EBF5; }
   .leg2 span { display: flex; align-items: center; gap: 10px; } .leg2 i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
   .sq2 { background: var(--aurora); } .sq3 { background: #7FD1FF; }
@@ -571,7 +589,11 @@
 <div class="ui sidescene mapui sceneonly gl" id="sceneLegend">
   <div class="micro">Show</div>
   <div class="sseg" id="sseg" role="radiogroup" aria-label="Layers"><button type="button" role="radio" aria-checked="true" data-s="compare">Compare</button><button type="button" role="radio" aria-checked="false" data-s="model">Model</button><button type="button" role="radio" aria-checked="false" data-s="truth">Labelled</button><button type="button" role="radio" aria-checked="false" data-s="both">Both</button><button type="button" role="radio" aria-checked="false" data-s="nbr" id="ssNbr" hidden title="The NBR fire index with its cut-off fitted on the training scenes">NBR</button></div>
-  <div class="leg2"><span><i class="sq2"></i><span id="lgModel">Model: water</span></span><span><i class="sq3"></i><span id="lgTruth">Hand-labelled water</span></span></div>
+  <div class="micro" id="ssFireL" hidden>Analysis</div>
+  <div class="sseg" id="ssFire" role="radiogroup" aria-label="Analysis layers" hidden><button type="button" role="radio" aria-checked="false" data-s="ba" title="The same ground one year before the fire (left) and after it (right)">Before/after</button><button type="button" role="radio" aria-checked="false" data-s="sev" title="MTBS reference burn severity: a reference map, not a model output">Severity</button><button type="button" role="radio" aria-checked="false" data-s="unc" title="Where the U-Net is less sure">Confidence</button><button type="button" role="radio" aria-checked="false" data-s="ndvi" title="Vegetation greenness after the fire">NDVI</button></div>
+  <div class="leg2" id="leg2"><span><i class="sq2"></i><span id="lgModel">Model: water</span></span><span><i class="sq3"></i><span id="lgTruth">Hand-labelled water</span></span></div>
+  <div class="fleg" id="fireAnaLeg" hidden></div>
+  <button type="button" class="fmore" id="fireMore" hidden>Details, recovery &amp; report &rarr;</button>
 </div>
 <div class="ui schips mapui sceneonly">
   <div class="chip gl"><span class="v out"><span id="sIou">&ndash;</span></span><span class="l" id="sIouL">model IoU</span></div>
@@ -626,7 +648,7 @@
   const cover = () => { map.invalidateSize(); const vb = L.latLngBounds(viewBounds), z = map.getBoundsZoom(vb, true); map.setMinZoom(2); map.setMaxBounds(null); if (!map._covered) { map.setView(vb.getCenter(), z, { animate: false }); map._covered = true; } updateClip(); };
   map.setView(centre, 11);
   ['beforePane', 'afterPane', 'changePane', 'vectorPane'].forEach((n, i) => { map.createPane(n).style.zIndex = 410 + i * 10; });
-  [['sRadar', 412], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['chgPane', 425], ['nisPane', 426], ['quakePane', 427], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
+  [['sRadar', 412], ['sPre', 414], ['sTruth', 442], ['sModel', 446], ['sNbr', 445], ['sSev', 444], ['sNdvi', 443], ['sUnc', 447], ['chgPane', 425], ['nisPane', 426], ['quakePane', 427], ['tmRadar', 413], ['tmFlood', 433]].forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
 
   // ---------- radar colouring: grey radar to a blue, teal and cream ramp (same ramp for both dates) ----------
   const STOPS = [[0, [16, 30, 56]], [0.40, [54, 92, 126]], [0.75, [156, 182, 172]], [1, [240, 236, 216]]];
@@ -705,13 +727,17 @@
   }
 
   // ---------- compare: After image (and the flood) shows left of the divider ----------
-  let ratio = 0.5, cmpMode = false, fitRatio = 0.5;
+  let ratio = 0.5, cmpMode = false, fitRatio = 0.5, baMode = false;
   const divider = $('divider'), handle = $('handle');
   const clipped = [map.getPane('afterPane'), map.getPane('changePane')];
   function updateClip() {
     const nw = map.containerPointToLayerPoint([0, 0]), se = map.containerPointToLayerPoint(map.getSize());
     const x = nw.x + (se.x - nw.x) * ratio;
-    if (cmpMode) {   // benchmark flood: the model's water on the left of the line, the hand-labelled water on the right
+    if (cmpMode && baMode) {   // wildfire before/after: the pre-fire image on the left of the line, the post-fire image on the right
+      map.getPane('sPre').style.clip = 'rect(' + nw.y + 'px,' + x + 'px,' + se.y + 'px,' + nw.x + 'px)';
+      map.getPane('sModel').style.clip = ''; map.getPane('sTruth').style.clip = '';
+    } else if (cmpMode) {   // benchmark flood: the model's water on the left of the line, the hand-labelled water on the right
+      map.getPane('sPre').style.clip = '';
       map.getPane('sModel').style.clip = 'rect(' + nw.y + 'px,' + x + 'px,' + se.y + 'px,' + nw.x + 'px)';
       map.getPane('sTruth').style.clip = 'rect(' + nw.y + 'px,' + se.x + 'px,' + se.y + 'px,' + x + 'px)';
     } else {
@@ -902,7 +928,80 @@
   };
   const hazHtml = (k) => { const h = HAZ[k]; return '<h3>' + h.title + ' ' + eT(h.status[0], h.status[1]) + '</h3><p><b>' + (h.seesLabel || 'What radar sees') + ':</b> ' + h.sees + '</p><p><b>' + (h.needLabel || 'What we would need to add it') + ':</b> ' + h.need + '</p><p><b>Example:</b> ' + h.ex + '</p>'; };
   sheetWrap.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-haz]'); if (!b) return; sheetWrap.querySelectorAll('[data-haz]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const d = $('hazDetail'); if (d) d.innerHTML = hazHtml(b.dataset.haz); });
+  // ---------- wildfire V2: recovery charts, per-fire sheet, evaluation dashboard ----------
+  const f2n = (v, d) => v == null ? '\u2013' : v.toFixed(d == null ? 2 : d);
+  const ci = (c) => c && c[0] != null ? ' <small style="color:var(--muted)">(95% CI ' + c[0].toFixed(2) + '\u2013' + c[1].toFixed(2) + ')</small>' : '';
+  function tlChart(tl, key, label) {
+    const W = 360, H = 190, L = 40, R = 12, T = 18, B = 34;
+    const pts = tl.filter((t) => t.burn && t.control && t.burn[key] != null);
+    if (pts.length < 2) return '<p style="color:var(--muted)">Not enough clear images for ' + label + '.</p>';
+    const vals = pts.flatMap((t) => [t.burn[key], t.control[key]]);
+    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.15 || 0.05; lo -= pad; hi += pad;
+    const xs = pts.map((t) => t.years_after), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const X = (v) => (L + (v - x0) / ((x1 - x0) || 1) * (W - L - R)).toFixed(1), Y = (v) => (T + (hi - v) / (hi - lo) * (H - T - B)).toFixed(1);
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + ' of the burned area and of the unburned ring around it, by year"><text x="' + L + '" y="12" font-size="11" fill="#C9D6E6" font-family="Inter">' + label + '</text>';
+    for (let i = 0; i <= 3; i++) { const v = lo + (hi - lo) * i / 3; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,.08)"/><text x="' + (L - 6) + '" y="' + (+Y(v) + 4) + '" font-size="10" fill="#8FA3BF" text-anchor="end" font-family="Inter">' + v.toFixed(2) + '</text>'; }
+    if (x0 <= 0 && x1 >= 0) g += '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#F0A36B" stroke-dasharray="3 3"/><text x="' + (+X(0) + 4) + '" y="' + (T + 10) + '" font-size="10" fill="#F0A36B" font-family="Inter">fire</text>';
+    const line = (z, col, dash) => '<polyline fill="none" stroke="' + col + '" stroke-width="2.2"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' points="' + pts.map((t) => X(t.years_after) + ',' + Y(t[z][key])).join(' ') + '"/>' + pts.map((t) => '<circle cx="' + X(t.years_after) + '" cy="' + Y(t[z][key]) + '" r="3.2" fill="' + col + '"><title>' + fireDate(t.date) + ': ' + t[z][key].toFixed(3) + '</title></circle>').join('');
+    g += line('control', '#8DB3A5', true) + line('burn', '#F0A36B');
+    pts.forEach((t) => { g += '<text x="' + X(t.years_after) + '" y="' + (H - B + 16) + '" font-size="10" fill="#8FA3BF" text-anchor="middle" font-family="Inter">' + (t.years_after < 0 ? 'before' : t.years_after === 0 ? 'after' : '+' + t.years_after + ' y') + '</text><text x="' + X(t.years_after) + '" y="' + (H - B + 28) + '" font-size="9" fill="#6B7F99" text-anchor="middle" font-family="Inter">' + t.date.slice(0, 4) + '</text>'; });
+    return g + '</svg>';
+  }
+  function recoveryText(tl) {
+    const b = tl.find((t) => t.years_after === -1), a = tl.find((t) => t.years_after === 0);
+    const last = tl.filter((t) => t.years_after > 0).slice(-1)[0];
+    if (!b || !a) return 'No clear image from before the fire was found, so recovery cannot be measured here.';
+    const gap = (t) => t.burn.nbr - t.control.nbr, drop = gap(b) - gap(a), sgn = (v) => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2);
+    let txt = 'NBR of the burned area minus NBR of the ring around it: ' + sgn(gap(b)) + ' a year before the fire, ' + sgn(gap(a)) + ' just after it';
+    if (drop < 0.05) return txt + '. The fire barely shows in this index (a drop of ' + drop.toFixed(2) + '), so recovery cannot be read from it. Grass fires often fade within weeks.';
+    txt += ', a drop of ' + drop.toFixed(2) + '.';
+    if (last) {
+      const closed = (gap(last) - gap(a)) / drop;
+      txt += ' ' + last.years_after + ' year' + (last.years_after > 1 ? 's' : '') + ' after the fire it was ' + sgn(gap(last)) + ': about ' + Math.max(0, Math.min(100, Math.round(closed * 100))) + '% of the drop has closed.';
+    }
+    return txt + ' Using the ring as a comparison removes part of the effect of seasons and dry years. This is a spectral indicator of regrowth, not a field measure of ecological recovery.';
+  }
+  function fireDetailHtml() {
+    const e = fire && fire.scenes[sceneId];
+    if (!e) return '<div class="pg"><p>No fire selected.</p></div>';
+    const u = 'data/fire/' + sceneId + '/', tl = e.timeline || [], unc = e.uncertainty, sev = e.severity_reference, ev2 = e.eval_v2;
+    const sevKm = sev ? sev.km2 : null;
+    return '<div class="pg" id="fireReport"><header class="pg-hero solo"><div><div class="eyeb">Wildfire &middot; fire report</div><h1>Fire near ' + fireWhere(e) + '</h1><p>NASA HLS image of ' + fireDate(e.date) + ' (Sentinel-2 based, 30 m), MGRS tile ' + e.tile + '. A test scene: the model never saw it in training.</p>' +
+      kpis([[f2n(e.burned_km2_model, 1) + ' km\u00b2', 'burned, U-Net estimate', '#F0A36B'], [f2n(e.burned_km2_reference, 1) + ' km\u00b2', 'burned, MTBS reference'], [f2n(e.model.iou), 'U-Net IoU', '#F0A36B'], [f2n(e.baseline.iou), 'NBR index IoU']]) +
+      '<button type="button" class="pbtn" id="firePrint">Print or save as PDF</button></div></header>' +
+      (ev2 ? '<div class="callout2">' + (ev2.leak_free ? 'This scene does not overlap any training scene, so its score is a fair test.' : 'This scene overlaps a training scene by ' + Math.round(ev2.train_overlap * 100) + '% of its area: the model has seen part of this ground, so its score may be optimistic.') + '</div>' : '') +
+      '<div class="pg-grid"><div class="pcard"><h3>How sure is the model?</h3>' + (unc ? bars([{ label: 'High confidence', v: unc.share_of_predicted_burn.high || 0, color: '#7FD1AE' }, { label: 'Medium', v: unc.share_of_predicted_burn.medium || 0, color: '#F2C14E' }, { label: 'Low', v: unc.share_of_predicted_burn.low || 0, color: '#FF5A5F' }]) + '<p>Share of the burned area the model found, by confidence. Method: ' + unc.method + '. On the validation scenes, high-confidence pixels were wrong ' + pct(unc.validation_error_rate.high) + ' of the time and low-confidence pixels ' + pct(unc.validation_error_rate.low) + '.</p>' : '<p>Not computed for this scene.</p>') + '</div>' +
+      '<div class="pcard"><h3>Burn severity (reference)</h3>' + (sevKm ? bars([{ label: 'Low \u00b7 ' + sevKm.low + ' km\u00b2', v: sevKm.low / Math.max(sevKm.low + sevKm.moderate + sevKm.high, 1e-9), color: '#F2C14E' }, { label: 'Moderate \u00b7 ' + sevKm.moderate + ' km\u00b2', v: sevKm.moderate / Math.max(sevKm.low + sevKm.moderate + sevKm.high, 1e-9), color: '#F08A3C' }, { label: 'High \u00b7 ' + sevKm.high + ' km\u00b2', v: sevKm.high / Math.max(sevKm.low + sevKm.moderate + sevKm.high, 1e-9), color: '#B8322A' }]) + '<p>From the MTBS severity map (USGS/USFS). This is a reference map, not our model, and it is itself made from the change in NBR.</p>' : '<p>MTBS has no severity map for this fire.</p>') + '</div></div>' +
+      '<h2>Before, after and recovery</h2><div class="pcard wide">' + (tl.length ? '<div class="tlcharts"><div>' + tlChart(tl, 'nbr', 'NBR (burn index)') + '</div><div>' + tlChart(tl, 'ndvi', 'NDVI (greenness)') + '</div></div><div class="legend2"><span><i style="background:#F0A36B"></i>burned area (MTBS perimeter)</span><span><i style="background:#8DB3A5"></i>unburned ring around it, 90 m to 1 km out</span></div><p>' + recoveryText(tl) + '</p>' +
+        '<div class="tlthumbs">' + tl.map((t) => '<figure><img src="' + u + t.image + '" alt="Sentinel-2 false colour, ' + fireDate(t.date) + '" loading="lazy"><figcaption><b>' + (t.years_after < 0 ? 'Before' : t.years_after === 0 ? 'After' : '+' + t.years_after + ' year' + (t.years_after > 1 ? 's' : '')) + '</b> \u00b7 ' + fireDate(t.date) + '<br>' + t.source + ', ' + Math.round(t.burn_clear_fraction * 100) + '% of the burn clear</figcaption></figure>').join('') + '</div>' : '<p>No clear Sentinel-2 images were found for this fire.</p>') + '</div>' +
+      '<div class="two-col"><div class="pcard"><h3>Limits</h3><p>The model reads one image taken after the fire. Dark soil, shadow and recently harvested fields can look burned, and an old burn scar can be marked again. The reference perimeters (MTBS) can include unburned islands inside the fire. The recovery curves are spectral indicators from cloud-free pixels only.</p></div><div class="pcard"><h3>Sources</h3><p>HLS Burn Scars (NASA IMPACT, Phillips et al., 2023, CC BY 4.0). MTBS burn severity mosaics ver. 9.0 (USGS/USFS). Recovery images: contains modified Copernicus Sentinel-2 data, via Microsoft Planetary Computer, used for display and indicators only, not for training or scoring.</p></div></div></div>';
+  }
+  function printFireReport() {
+    const r = document.getElementById('fireReport'); if (!r) return;
+    const w = window.open('', '_blank'); if (!w) return;
+    const css = 'body{font:14px/1.5 Inter,system-ui,sans-serif;color:#111;margin:28px;max-width:900px}h1{font-size:26px;margin:4px 0}h2{font-size:18px;margin-top:22px}h3{font-size:15px;margin:0 0 6px}.eyeb{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#666}.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.kpi{border:1px solid #ccc;border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:20px;color:#111!important}.kpi span{font-size:11px;color:#555}.pcard,.callout2{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0;break-inside:avoid}.pg-grid,.two-col,.tlcharts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tlthumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tlthumbs img{width:100%}figcaption{font-size:10px;color:#444}.br{display:grid;grid-template-columns:170px 1fr 40px;gap:8px;align-items:center;margin:4px 0}.bt{height:8px;background:#eee;border-radius:4px;position:relative}.bt i{display:block;height:100%;border-radius:4px}.legend2{display:flex;gap:14px;font-size:11px}.legend2 i{display:inline-block;width:10px;height:10px;margin-right:4px}svg text{fill:#333}button{display:none}';
+    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><base href="' + location.href + '"><title>Wildfire report: ' + sceneId + '</title><style>' + css + '</style></head><body>' + r.innerHTML + '<p style="font-size:11px;color:#666">Under the Clouds, NASA Space Apps 2026. Generated from the app on ' + new Date().toISOString().slice(0, 10) + '. Model estimates, not verified field measurements.</p></body></html>');
+    w.document.close(); w.onload = () => w.print();
+  }
+  function evalDashHtml() {
+    const E = fireEval; if (!E || !E.test_leak_free) return '';
+    const lf = E.test_leak_free, ov = E.test_overlapping_train, all = E.test_all, pr = E.paired_scene_test_leak_free || {};
+    const row = (name, d) => d ? '<tr><td>' + name + '</td><td class="n">' + d.unet.iou.toFixed(2) + ci(d.unet.iou_ci95) + '</td><td class="n">' + d.nbr.iou.toFixed(2) + '</td><td class="n">' + d.n_location_groups + '</td></tr>' : '';
+    const sizes = E.by_size ? Object.entries(E.by_size).map(([k, v]) => '<tr><td>' + k + '</td><td class="n">' + v.n_scenes + '</td><td class="n">' + v.unet.iou.toFixed(2) + '</td><td class="n">' + v.nbr.iou.toFixed(2) + '</td><td class="n">' + f2n(v.scene_iou_median) + '</td><td class="n">' + f2n(v.unet.area_error_pct, 0) + '%</td></tr>').join('') : '';
+    const cb = E.confidence_bands, bandRow = (k) => cb && cb.test && cb.test[k] ? '<tr><td>' + k + '</td><td class="n">' + pct(cb.test[k].pixel_share) + '</td><td class="n">' + pct(cb.validation && cb.validation[k] ? cb.validation[k].error_rate : null) + '</td><td class="n">' + pct(cb.test[k].error_rate) + '</td></tr>' : '';
+    const fails = (E.failures || []).slice(0, 8).map((f) => '<tr><td>' + f.scene.replace(/^HLS\.S30\./, '').replace(/\.v1\.4$/, '') + '</td><td class="n">' + f.ref_km2 + '</td><td class="n">' + f.unet_km2 + '</td><td class="n">' + f.unet_iou.toFixed(2) + '</td><td class="n">' + f.nbr_iou.toFixed(2) + '</td></tr>').join('');
+    const fig = (f, alt) => '<img class="figw" src="data/fire/eval/' + f + '" alt="' + alt + '" onerror="this.remove()">';
+    return '<h2>A fairer test (version 2)</h2><div class="callout2">We found that part of the official test set overlaps the training scenes: some test images show the same ground as a training image. Below, scenes are split into those that share no ground with any training scene (a fair test) and those that do. Intervals come from resampling whole locations, 2000 times.' + (ov && lf.unet.iou > ov.unet.iou ? ' The result surprised us: the fair-test scenes score higher, so the overlap did not inflate the overall score. The overlapping scenes are harder ones. Retraining on a split with no shared ground (prepared, not yet run) is the controlled test.' : '') + '</div>' +
+      kpis([[lf.unet.iou.toFixed(2), 'U-Net IoU, test scenes sharing no ground with training', '#F0A36B'], [lf.nbr.iou.toFixed(2), 'NBR index, same scenes'], [ov ? ov.unet.iou.toFixed(2) : '\u2013', 'U-Net IoU, test scenes that overlap training'], [pr.n ? pr.unet_better + ' of ' + pr.n : '\u2013', 'fair-test scenes where the U-Net beats the index']]) +
+      '<div class="pg-grid"><div class="pcard wide"><h3>Overall</h3><table class="evtable"><tr><th>Test scenes</th><th>U-Net IoU</th><th>NBR IoU</th><th>locations</th></tr>' + row('All (official test set)', all) + row('No ground shared with training', lf) + row('Overlapping training', ov) + row('Tiles never used in training', E.test_new_tiles) + '</table>' + (pr.n ? '<p>Per scene, on the fair test: U-Net better on ' + pr.unet_better + ', index better on ' + pr.nbr_better + ' (Wilcoxon signed-rank p = ' + (pr.wilcoxon_p < 1e-4 ? pr.wilcoxon_p.toExponential(1) : pr.wilcoxon_p.toFixed(4)) + ').</p>' : '') + '</div>' +
+      '<div class="pcard wide"><h3>By fire size</h3><table class="evtable"><tr><th>Burned area</th><th>scenes</th><th>U-Net IoU</th><th>NBR IoU</th><th>median scene IoU</th><th>area error</th></tr>' + sizes + '</table><p>Small fires are the hardest: a few wrong pixels weigh a lot. Area error is the U-Net\u2019s total burned area minus the reference, as a share of the reference.</p>' + fig('fig_by_size.png', 'IoU by fire size for the U-Net and the NBR index') + '</div>' +
+      (cb ? '<div class="pcard"><h3>Does the confidence mean something?</h3><table class="evtable"><tr><th>band</th><th>share of pixels</th><th>wrong (validation)</th><th>wrong (test)</th></tr>' + bandRow('high') + bandRow('medium') + bandRow('low') + '</table><p>Bands were fitted on the validation scenes, then checked on the test scenes. ' + (E.uncertainty_auroc_test != null ? 'Ranking pixels by uncertainty separates right from wrong with AUROC ' + E.uncertainty_auroc_test.toFixed(2) + ' (0.5 = no better than chance). ' : '') + (E.calibration_ece ? 'Calibration error (ECE): ' + E.calibration_ece.single.toFixed(3) + ' for one pass, ' + E.calibration_ece.tta.toFixed(3) + ' with 4 flips.' : '') + '</p>' + fig('fig_uncertainty.png', 'Error rate against uncertainty') + '</div>' : '') +
+      '<div class="pcard"><h3>Calibration</h3>' + fig('fig_calibration.png', 'Predicted probability against observed burned share') + '<p>When the model says 80% burned, is it burned 80% of the time? Points on the diagonal mean yes.</p></div>' +
+      '<div class="pcard wide"><h3>Where it fails</h3><p>All test scenes with a scene IoU under 0.3, worst first. We list them all, not a chosen few.</p><table class="evtable"><tr><th>scene</th><th>reference km\u00b2</th><th>U-Net km\u00b2</th><th>U-Net IoU</th><th>NBR IoU</th></tr>' + fails + '</table>' + ((E.failures || []).length > 8 ? '<p>' + ((E.failures || []).length - 8) + ' more in the evaluation files.</p>' : '') + fig('fig_failures.png', 'Worst test scenes: image, reference, U-Net') + '</div>' +
+      '<div class="pcard wide"><h3>Every test scene</h3>' + fig('fig_scene_scatter.png', 'Per-scene IoU, U-Net against the NBR index') + '<p>Each dot is a scene. Above the diagonal, the U-Net does better than the index.</p></div></div>';
+  }
   const TABS = {
+    firedetail: () => fireDetailHtml(),
     how: async () => {
       if (!tintCache['data/change.png']) { try { await tinted('data/change.png'); } catch (e) { /* fine */ } }
       return '<div class="pg"><header class="pg-hero solo"><div><div class="eyeb">How it works</div><h1>From a radar picture to a list of roads and villages.</h1><p>Radar sees through cloud, rain and night, so it can map a flood when ordinary cameras cannot. The same four steps work anywhere on Earth.</p></div></header>' +
@@ -962,6 +1061,7 @@
         '<h2>Results</h2><div class="pg-grid"><div class="pcard"><h3>U-Net against the fire index ' + eT('up', 'supports') + '</h3><div style="margin-top:12px">' + res + '</div><p>The NBR index (NIR minus SWIR2, over their sum) is what fire analysts use. Its cut-off (' + (S.nbr_threshold != null ? S.nbr_threshold.toFixed(2) : '\u2013') + ') was fitted on the training scenes to make it as strong as possible. The U-Net still wins on every measure, and keeps its score on new places.</p></div>' +
         '<div class="pcard"><h3>Training</h3><img src="data/fire/curve.png" alt="IoU per epoch for training and validation" style="width:100%;border-radius:12px;background:#fff;margin-top:12px;display:block"><p>Best epoch 34 of 40, validation IoU 0.80. Google Colab, NVIDIA T4 GPU.</p></div>' +
         '<div class="pcard wide"><h3>Four test scenes picked at random</h3><img src="data/fire/examples.png" alt="False colour, real burn, NBR index and U-Net for four test scenes" style="width:100%;border-radius:12px;background:#fff;margin-top:12px;display:block"><p>Columns: false colour, the real burn (MTBS), the NBR index, the U-Net, each with its IoU. The index leaves holes and speckle; the U-Net maps whole burn scars. In rows 1 and 3 both also mark a second burn the reference does not label, which counts against them.</p></div></div>' +
+        evalDashHtml() +
         '<div class="two-col"><div class="pcard"><h3>We can say</h3><p>On United States fires, the U-Net maps burned land far better than the standard fire index (IoU 0.79 against 0.46), including in places it never saw.</p></div><div class="pcard"><h3>We cannot say</h3><p>That it works in Morocco (not tested yet), that it sees through smoke or cloud (it uses optical images), or that one image can always tell a burn from dark soil or shadow.</p></div></div>' +
         '<a class="pbtn" href="../docs/Aya_Driouche_wildfire_report.pdf" target="_blank" rel="noopener">Read the full report (PDF) &rarr;</a>' +
         '<p class="figcap" style="font-size:12px;color:var(--muted)">Data: HLS Burn Scars, NASA IMPACT (Phillips et al., 2023, CC BY 4.0), MTBS fire perimeters. Scenes on the map: ' + (fire.picked || '') + '. Model and map layer by Aya Driouche.</p></div>';
@@ -995,7 +1095,7 @@
   document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.open)));
   sheetWrap.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.tab)));
 
-  body.addEventListener('click', (e) => { if (e.target.closest('#fireMapBtn')) goFire(); });
+  body.addEventListener('click', (e) => { if (e.target.closest('#fireMapBtn')) goFire(); if (e.target.closest('#firePrint')) printFireReport(); });
   body.addEventListener('click', (e) => {
     if (!e.target.closest('#nisMapBtn')) return;
     closeSheet(); if (tmMode) tmExit(true);
@@ -1017,6 +1117,31 @@
   const fireShort = (d) => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : (d || ''); };
   const fireWhere = (e) => Math.abs(e.centre[0]).toFixed(2) + '\u00b0' + (e.centre[0] >= 0 ? 'N' : 'S') + ', ' + Math.abs(e.centre[1]).toFixed(2) + '\u00b0' + (e.centre[1] >= 0 ? 'E' : 'W');
   const fireFirst = () => fire ? Object.entries(fire.scenes).sort((a, b) => b[1].model.iou - a[1].model.iou)[0][0] : null;
+  const firePre = (e) => (e && e.timeline || []).find((t) => t.years_after === -1) || null;
+  let fireEval = null;
+  if (fire) { try { fireEval = await getJSON('data/fire/eval/summary.json'); } catch (e) { fireEval = null; } }
+  const pct = (v) => v == null ? '\u2013' : (v * 100 < 1 && v > 0 ? '<1' : Math.round(v * 100)) + '%';
+  function setFireLegend(mode) {
+    const lg = $('fireAnaLeg'), l2 = $('leg2'), e = sceneDs === 'fire' && fire ? fire.scenes[sceneId] : null;
+    const ana = e && ['ba', 'sev', 'unc', 'ndvi'].includes(mode);
+    lg.hidden = !ana; l2.style.display = ana ? 'none' : '';
+    if (!ana) return;
+    const sw = (c, t) => '<span class="sw"><i style="background:' + c + '"></i><span>' + t + '</span></span>';
+    if (mode === 'sev') {
+      const k = (e.severity_reference || {}).km2 || {};
+      lg.innerHTML = sw('rgb(242,193,78)', 'Low' + (k.low != null ? ' \u00b7 ' + k.low + ' km\u00b2' : '')) + sw('rgb(240,138,60)', 'Moderate' + (k.moderate != null ? ' \u00b7 ' + k.moderate + ' km\u00b2' : '')) + sw('rgb(184,50,42)', 'High' + (k.high != null ? ' \u00b7 ' + k.high + ' km\u00b2' : '')) +
+        '<small>MTBS reference severity (USGS/USFS): a reference map, not our model. It is itself made from the change in NBR, so it is not a direct measure of ecological damage.</small>';
+    } else if (mode === 'unc') {
+      const u = e.uncertainty || {}, v = u.validation_error_rate || {}, p = u.share_of_predicted_burn || {};
+      lg.innerHTML = sw('transparent;border:1px solid rgba(255,255,255,.5)', 'High confidence (no colour)') + sw('rgb(242,193,78)', 'Medium') + sw('rgb(255,90,95)', 'Low') +
+        '<small>On the validation scenes, pixels in these bands were wrong ' + pct(v.high) + ', ' + pct(v.medium) + ' and ' + pct(v.low) + ' of the time. Of the burn found here, ' + pct(p.low) + ' is low confidence. Confidence is not proof of being right.</small>';
+    } else if (mode === 'ndvi') {
+      lg.innerHTML = '<div class="grad"></div><div class="gl2"><span>-0.1 bare or burned</span><span>0.8 dense vegetation</span></div><small>NDVI from the HLS image of ' + fireDate(e.date) + ', after the fire.</small>';
+    } else {
+      const pre = firePre(e);
+      lg.innerHTML = '<small>Left of the line: ' + (pre ? pre.source + ', ' + fireDate(pre.date) + ' (about one year before)' : 'no clear image found') + '. Right: NASA HLS, ' + fireDate(e.date) + ' (after the fire). Same false colour: burns look red-brown. Drag the line.</small>';
+    }
+  }
   let sceneDs = 'world';
   const dispName = (id) => ({ 'Mekong': 'Mekong Delta', 'Sri-Lanka': 'Sri Lanka' }[id] || id);
   const liveEyebrow = $('eyebrow').textContent, livePlace = $('place').textContent;
@@ -1038,23 +1163,35 @@
     renderRank(null);
   }
   function applyScene() {
-    const mode = document.querySelector('#sseg [aria-checked=true]').dataset.s;
+    const on = document.querySelector('#sceneLegend .sseg [aria-checked=true]');
+    const mode = on ? on.dataset.s : 'compare';
     const [radar, truth, model] = sceneLayers;
     if (!radar) return;
-    const was = cmpMode; cmpMode = mode === 'compare';
-    map.getPane('sTruth').style.display = (mode === 'truth' || mode === 'both' || cmpMode) ? '' : 'none';
-    map.getPane('sModel').style.display = (mode === 'model' || mode === 'both' || cmpMode) ? '' : 'none';
+    const was = cmpMode; baMode = mode === 'ba'; cmpMode = mode === 'compare' || baMode;
+    const plain = cmpMode && !baMode;
+    map.getPane('sTruth').style.display = (mode === 'truth' || mode === 'both' || plain) ? '' : 'none';
+    map.getPane('sModel').style.display = (mode === 'model' || mode === 'both' || plain) ? '' : 'none';
     map.getPane('sNbr').style.display = mode === 'nbr' ? '' : 'none';
+    map.getPane('sPre').style.display = baMode ? '' : 'none';
+    map.getPane('sSev').style.display = mode === 'sev' ? '' : 'none';
+    map.getPane('sUnc').style.display = mode === 'unc' ? '' : 'none';
+    map.getPane('sNdvi').style.display = mode === 'ndvi' ? '' : 'none';
+    setFireLegend(mode);
     if (cmpMode) {
-      bodyEl.dataset.cmp = 'on'; $('tagA').textContent = sceneDs === 'fire' ? 'U-Net' : 'Model'; $('tagB').textContent = sceneDs === 'fire' ? 'Real burn (MTBS)' : 'Hand-labelled'; showLine();
+      const fe = sceneDs === 'fire' && fire ? fire.scenes[sceneId] : null, pre = fe ? firePre(fe) : null;
+      bodyEl.dataset.cmp = 'on';
+      if (baMode && fe) { $('tagA').textContent = 'Before \u00b7 ' + (pre ? fireDate(pre.date) : ''); $('tagB').textContent = 'After \u00b7 ' + fireDate(fe.date); }
+      else { $('tagA').textContent = sceneDs === 'fire' ? 'U-Net' : 'Model'; $('tagB').textContent = sceneDs === 'fire' ? 'Real burn (MTBS)' : 'Hand-labelled'; }
+      showLine();
       if (!was) { setRatio(0.04); animateTo(fitRatio); } else updateClip();
     } else { delete bodyEl.dataset.cmp; $('tagA').textContent = 'After'; $('tagB').textContent = 'Before'; updateClip(); }
   }
   const sceneDir = (id) => (sceneDs === 'fire' ? 'data/fire/' : 'data/world/') + id + '/';
   function setSceneText(ds) {
     const f = ds === 'fire';
-    $('ssNbr').hidden = !f;
-    if (!f && $('ssNbr').getAttribute('aria-checked') === 'true') document.querySelectorAll('#sseg button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.s === 'compare')));
+    $('ssNbr').hidden = !f; $('ssFire').hidden = !f; $('ssFireL').hidden = !f; $('fireMore').hidden = !f;
+    const cur = document.querySelector('#sceneLegend .sseg [aria-checked=true]');
+    if (!f && cur && (cur.dataset.s === 'nbr' || cur.closest('#ssFire'))) setLayerMode('compare');
     $('lgModel').textContent = f ? 'U-Net: burned' : 'Model: water';
     $('lgTruth').textContent = f ? 'Real burn (MTBS perimeter)' : 'Hand-labelled water';
     $('sIouL').textContent = f ? 'U-Net IoU, this fire' : 'model IoU';
@@ -1073,12 +1210,23 @@
     setSceneText(ds);
     const u = sceneDir(id);
     sceneLayers = [L.imageOverlay(u + (ds === 'fire' ? 'image.jpg' : 'radar.jpg'), e.bounds, { pane: 'sRadar' }), L.imageOverlay(u + 'truth.png', e.bounds, { pane: 'sTruth' }), L.imageOverlay(u + 'model.png', e.bounds, { pane: 'sModel' })];
-    if (ds === 'fire') sceneLayers.push(L.imageOverlay(u + 'nbr.png', e.bounds, { pane: 'sNbr' }));
+    if (ds === 'fire') {
+      sceneLayers.push(L.imageOverlay(u + 'nbr.png', e.bounds, { pane: 'sNbr' }));
+      const pre = firePre(e), v2 = !!(fire && fire.v2);
+      if (pre) sceneLayers.push(L.imageOverlay(u + pre.image, e.bounds, { pane: 'sPre' }));
+      if (e.severity_reference) sceneLayers.push(L.imageOverlay(u + 'sev.png', e.bounds, { pane: 'sSev' }));
+      if (v2 && e.uncertainty) sceneLayers.push(L.imageOverlay(u + 'unc.png', e.bounds, { pane: 'sUnc' }));
+      if (v2) sceneLayers.push(L.imageOverlay(u + 'ndvi.png', e.bounds, { pane: 'sNdvi' }));
+      const avail = { ba: !!pre, sev: !!e.severity_reference, unc: v2 && !!e.uncertainty, ndvi: v2 };
+      document.querySelectorAll('#ssFire button').forEach((b) => { b.disabled = !avail[b.dataset.s]; });
+      const cur = document.querySelector('#ssFire [aria-checked=true]');
+      if (cur && cur.disabled) setLayerMode('compare');
+    }
     sceneLayers.forEach((l) => l.addTo(map));
     // soft edges: the radar patch fades into the map instead of ending in a hard rectangle
     const fade = 'linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%)';
     sceneLayers.forEach((l) => { const el = l.getElement(); if (!el) return; el.style.setProperty('-webkit-mask-image', fade); el.style.setProperty('mask-image', fade); el.style.setProperty('-webkit-mask-composite', 'source-in'); el.style.setProperty('mask-composite', 'intersect'); });
-    { const re = sceneLayers[0].getElement(); if (re) re.style.setProperty('filter', 'brightness(.78) saturate(.92)'); }   // match the darker look of the live map
+    sceneLayers.forEach((l, i) => { const re = l.getElement(); if (re && (i === 0 || l.options.pane === 'sPre')) re.style.setProperty('filter', 'brightness(.78) saturate(.92)'); });   // match the darker look of the live map (before and after images alike)
     applyScene();
     if (ds === 'fire') {
       $('eyebrow').textContent = 'Wildfire burn scar \u00b7 NASA HLS optical \u00b7 United States'; $('place').textContent = 'Fire near ' + fireWhere(e) + ' \u00b7 ' + fireDate(e.date);
@@ -1126,7 +1274,9 @@
     if (fireMode) items.forEach(([id, e]) => mk(id, fireShort(e.date), e.model.iou, e.baseline.iou, false));
     else items.forEach(([id, e]) => mk(id, dispName(id), e.model.iou, e.baseline_vh.iou, false));
   }
-  document.querySelectorAll('#sseg button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('#sseg button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); applyScene(); }));
+  function setLayerMode(m) { document.querySelectorAll('#sceneLegend .sseg button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.s === m))); }
+  document.querySelectorAll('#sceneLegend .sseg button').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; setLayerMode(b.dataset.s); applyScene(); }));
+  $('fireMore').onclick = () => { if (sceneDs === 'fire' && sceneId) openSheet('firedetail'); };
   renderRank(null);
   $('worldBtn').onclick = () => { selected = 'Bolivia'; showScene('Bolivia', 'world'); };
   if (!world) $('worldBtn').style.display = 'none';
